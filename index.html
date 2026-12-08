@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HSBC Cybersecurity Audit Checklist - BINF 711</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: #f4f6f8;
+      color: #1f2933;
+      line-height: 1.5;
+    }
+
+    /* Top Header */
+    .top-header {
+      background-color: #db0011;
+      color: #ffffff;
+      padding: 22px 20px;
+      border-bottom: 3px solid #9e000c;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .course-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background-color: #b5000e;
+      padding: 6px 12px;
+      border-radius: 4px;
+    }
+
+    .hsbc-logo {
+      width: 30px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-top {
+      background-color: #ffffff;
+      color: #db0011;
+      border: 1px solid #ffffff;
+      padding: 7px 13px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-top-outline {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1px solid #ffffff;
+    }
+
+    .btn-top:hover {
+      opacity: 0.92;
+    }
+
+    .header-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+    }
+
+    .header-info h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+    }
+
+    .header-info p {
+      margin: 0;
+      font-size: 0.93rem;
+      max-width: 700px;
+      color: #fff5f5;
+    }
+
+    .team-box {
+      background-color: #b5000e;
+      padding: 12px 15px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      min-width: 290px;
+    }
+
+    .team-box div {
+      margin-bottom: 4px;
+    }
+
+    .team-box div:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Main Layout */
+    .main-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 20px 50px;
+    }
+
+    /* Summary Stats */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .stat-title {
+      font-size: 0.78rem;
+      color: #4b5563;
+      font-weight: 600;
+    }
+
+    .stat-num {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .num-green { color: #047857; }
+    .num-red { color: #dc2626; }
+    .num-amber { color: #b45309; }
+
+    /* Filters Bar */
+    .filter-panel {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1.1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .filter-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 0.87rem;
+      font-family: inherit;
+      background: #ffffff;
+    }
+
+    .field-input:focus, .field-select:focus {
+      outline: none;
+      border-color: #db0011;
+    }
+
+    .filter-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .hide-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 6px 12px;
+      border-radius: 4px;
+    }
+
+    .hide-toggle input {
+      accent-color: #db0011;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-std {
+      padding: 7px 13px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1f2933;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-std:hover {
+      background: #f9fafb;
+    }
+
+    .btn-red {
+      background: #db0011;
+      color: #ffffff;
+      border-color: #db0011;
+    }
+
+    .btn-red:hover {
+      background: #b5000e;
+    }
+
+    /* Domain Sections */
+    .domain-block {
+      margin-bottom: 26px;
+    }
+
+    .domain-bar {
+      background: #1f2937;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 5px;
+      border-inline-start: 4px solid #db0011;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .domain-bar h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .domain-bar span {
+      font-size: 0.82rem;
+      color: #d1d5db;
+    }
+
+    /* Audit Cards */
+    .audit-card {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+
+    .audit-card.is-completed {
+      border-inline-start: 4px solid #059669;
+      background-color: #f9fffc;
+    }
+
+    .audit-card.is-gap {
+      border-inline-start: 4px solid #db0011;
+      background-color: #fffafa;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .id-tag {
+      background: #1f2937;
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-inline-end: 6px;
+    }
+
+    .auditor-tag {
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    .card-title {
+      margin: 6px 0 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .risk-High { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .risk-Medium { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .risk-Low { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+    .urgency-pill { background: #f8fafc; color: #334155; border-color: #cbd5e1; }
+
+    /* Standards Pills + Hover Tooltip */
+    .std-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .std-row-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #4b5563;
+    }
+
+    .std-btn {
+      position: relative;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-radius: 4px;
+      padding: 4px 9px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .std-btn:hover {
+      background: #db0011;
+      color: #ffffff;
+      border-color: #db0011;
+    }
+
+    .std-btn .tooltip-text {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      bottom: 125%;
+      inset-inline-start: 0;
+      z-index: 20;
+      width: 265px;
+      background: #1f2937;
+      color: #ffffff;
+      font-weight: 400;
+      font-size: 0.76rem;
+      padding: 7px 9px;
+      border-radius: 4px;
+      pointer-events: none;
+      line-height: 1.35;
+      text-align: start;
+    }
+
+    .std-btn:hover .tooltip-text {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* Question & Two-Column Details */
+    .question-box {
+      background: #f9fafb;
+      border-inline-start: 3px solid #4b5563;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .question-box strong {
+      display: block;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      color: #4b5563;
+      margin-bottom: 2px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 800px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sub-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+
+    .sub-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.79rem;
+      text-transform: uppercase;
+      color: #4b5563;
+    }
+
+    .sub-box ul {
+      margin: 0;
+      padding-inline-start: 18px;
+      font-size: 0.87rem;
+    }
+
+    .sub-box li {
+      margin-bottom: 4px;
+    }
+
+    .sub-box p {
+      margin: 0 0 8px;
+      font-size: 0.87rem;
+    }
+
+    .team-chip {
+      display: inline-block;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    /* Card Bottom Controls */
+    .card-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .status-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .st-btn {
+      padding: 5px 11px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      background: #f9fafb;
+      color: #374151;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .st-btn.sel-pending {
+      background: #374151;
+      color: #ffffff;
+      border-color: #374151;
+    }
+
+    .st-btn.sel-completed {
+      background: #059669;
+      color: #ffffff;
+      border-color: #059669;
+    }
+
+    .st-btn.sel-gap {
+      background: #db0011;
+      color: #ffffff;
+      border-color: #db0011;
+    }
+
+    .note-box {
+      flex: 1;
+      min-width: 230px;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 0.83rem;
+      font-family: inherit;
+    }
+
+    /* Pop-up Modals */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 100;
+      padding: 20px;
+      overflow-y: auto;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 6px;
+      max-width: 780px;
+      width: 100%;
+      margin-top: 24px;
+      border: 1px solid #d1d5db;
+      overflow: hidden;
+    }
+
+    .modal-card.wide {
+      max-width: 1020px;
+    }
+
+    .modal-top {
+      background: #db0011;
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-top h3 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .close-x {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .modal-content {
+      padding: 18px;
+      max-height: 76vh;
+      overflow-y: auto;
+    }
+
+    .clause-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 5px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .ext-link {
+      display: inline-block;
+      margin-top: 6px;
+      background: #db0011;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .plan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-top: 10px;
+    }
+
+    .plan-table th {
+      background: #1f2937;
+      color: #ffffff;
+      text-align: start;
+      padding: 9px 10px;
+    }
+
+    .plan-table td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 9px 10px;
+      vertical-align: top;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 32px 16px;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      color: #4b5563;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #reportModal, #reportModal * { visibility: visible; }
+      #reportModal {
+        position: absolute;
+        inset: 0;
+        background: #ffffff;
+        padding: 0;
+        overflow: visible;
+      }
+      #reportModal .modal-card {
+        border: none;
+        margin: 0;
+        max-width: 100%;
+      }
+      #reportModal .modal-content {
+        max-height: none;
+        overflow: visible;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="header-container">
+      <div class="header-top">
+        <div class="course-tag">
+          <svg class="hsbc-logo" viewBox="0 0 68 34" aria-hidden="true">
+            <polygon points="17,0 51,0 34,17" fill="#FFFFFF"/>
+            <polygon points="17,34 51,34 34,17" fill="#FFFFFF"/>
+            <polygon points="0,17 17,0 17,34" fill="#FFFFFF"/>
+            <polygon points="68,17 51,0 51,34" fill="#FFFFFF"/>
+          </svg>
+          <span data-i18n="courseBadge">BINF 711 - Cybersecurity Audit Checklist Project</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-top btn-top-outline" id="langBtn" onclick="toggleLanguage()">العربية (AR)</button>
+          <button type="button" class="btn-top" onclick="openReportModal()" data-i18n="btnReport">Prioritized Action Plan</button>
+        </div>
+      </div>
+
+      <div class="header-info">
+        <div>
+          <h1 data-i18n="pageTitle">HSBC Cybersecurity Audit Checklist</h1>
+          <p data-i18n="pageDesc">
+            32 audit controls across 6 functional domains mapped to ISO/IEC 27001:2022, NIST CSF 2.0, PCI DSS v4.0, SWIFT CSCF, and CBE EG-FinCSF.
+          </p>
+        </div>
+        <div class="team-box">
+          <div><strong data-i18n="teamHeader">Audit Team (Winter 2026)</strong></div>
+          <div>Youssef Mohamed Mahmoud — <span data-i18n="d12">Domains 1–2 (11 items)</span></div>
+          <div>Shady Hany — <span data-i18n="d34">Domains 3–4 (11 items)</span></div>
+          <div>Seif Osama — <span data-i18n="d56">Domains 5–6 (10 items)</span></div>
+          <div><span data-i18n="instLabel">Instructor: Amr Saber | TA: Ahmed Nagy</span> | Client: HSBC</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="stats-row">
+      <div class="stat-box">
+        <div class="stat-title" data-i18n="statTotal">Total Items</div>
+        <div class="stat-num" id="statTotal">32</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title" data-i18n="statCompleted">Completed</div>
+        <div class="stat-num num-green" id="statCompleted">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title" data-i18n="statGaps">Unresolved Gaps</div>
+        <div class="stat-num num-red" id="statGaps">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title" data-i18n="statPending">Pending Review</div>
+        <div class="stat-num num-amber" id="statPending">32</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title" data-i18n="statHighOpen">Open High-Risk Items</div>
+        <div class="stat-num num-red" id="statHighOpen">0</div>
+      </div>
+    </section>
+
+    <section class="filter-panel">
+      <div class="filter-grid">
+        <input type="text" id="searchBox" class="field-input" placeholder="Search by ID, standard (ISO, SWIFT, PCI), or keyword..." oninput="renderList()" />
+        <select id="domainSelect" class="field-select" onchange="renderList()"></select>
+        <select id="ownerSelect" class="field-select" onchange="renderList()">
+          <option value="ALL" data-i18n="optAllOwners">All Team Members (32)</option>
+          <option value="Youssef Mohamed Mahmoud">Youssef Mohamed Mahmoud (11)</option>
+          <option value="Shady Hany">Shady Hany (11)</option>
+          <option value="Seif Osama">Seif Osama (10)</option>
+        </select>
+        <select id="riskSelect" class="field-select" onchange="renderList()">
+          <option value="ALL" data-i18n="optAllRisks">All Risk Levels</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <select id="urgencySelect" class="field-select" onchange="renderList()">
+          <option value="ALL" data-i18n="optAllUrgency">All Urgency Levels</option>
+          <option value="Immediate (24-72 Hours)">Immediate (24-72 Hours)</option>
+          <option value="High (1-2 Weeks)">High (1-2 Weeks)</option>
+          <option value="Medium (1-3 Months)">Medium (1-3 Months)</option>
+          <option value="Low (3-6 Months)">Low (3-6 Months)</option>
+        </select>
+      </div>
+
+      <div class="filter-footer">
+        <label class="hide-toggle">
+          <input type="checkbox" id="hideCompletedCheck" onchange="renderList()" />
+          <span data-i18n="hideLabel">Hide Completed Items</span>
+          <span id="completedCounterText" style="color:#991b1b;">(0 completed)</span>
+        </label>
+
+        <div class="btn-group">
+          <button type="button" class="btn-std" onclick="resetAll()" data-i18n="btnReset">Reset Progress</button>
+          <button type="button" class="btn-std btn-red" onclick="openReportModal()" data-i18n="btnViewPlan">View Prioritized Unresolved List</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="listContainer"></div>
+  </main>
+
+  <!-- Standard Reference Modal -->
+  <div class="modal-overlay" id="stdModal" onclick="backdropClose(event, 'stdModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="stdModalHeading">Standard Reference</h3>
+        <button type="button" class="close-x" onclick="hideModal('stdModal')">&times;</button>
+      </div>
+      <div class="modal-content" id="stdModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Prioritized Unresolved Action Plan Modal -->
+  <div class="modal-overlay" id="reportModal" onclick="backdropClose(event, 'reportModal')">
+    <div class="modal-card wide">
+      <div class="modal-top">
+        <h3 data-i18n="reportHeading">Prioritized Unresolved Security Action Plan</h3>
+        <div class="btn-group no-print">
+          <button type="button" class="btn-top btn-top-outline" onclick="downloadCSV()" data-i18n="btnCsv">Export CSV</button>
+          <button type="button" class="btn-top" onclick="window.print()" data-i18n="btnPrint">Print / PDF</button>
+          <button type="button" class="close-x" onclick="hideModal('reportModal')">&times;</button>
+        </div>
+      </div>
+      <div class="modal-content" id="reportModalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const AUDIT_ITEMS = [
+      {
+        id: "AUD-01",
+        owner: "Youssef Mohamed Mahmoud",
+        domain_en: "Access Control & Identity Management",
+        domain_ar: "التحكم في الوصول وإدارة الهوية",
+        tldr_en: "Phishing-resistant MFA for core banking, VPN, and SWIFT operators",
+        tldr_ar: "المصادقة متعددة العوامل المقاومة للتصيد لمشغلي الأنظمة المصرفية وVPN وSWIFT",
+        standards: [
+          { code: "SWIFT CSCF 4.2", name: "Multi-Factor Authentication (Mandatory)", url: "https://www.swift.com/myswift/customer-security-programme-csp" },
+          { code: "ISO/IEC 27001:2022 A.8.5", name: "Secure Authentication", url: "https://www.iso.org/standard/27001" },
+          { code: "NIST CSF 2.0 PR.AA-03", name: "Users, services, and hardware are authenticated", url: "https://www.nist.gov/cyberframework" }
+        ],
+        question_en: "Does HSBC enforce hardware-backed MFA (FIDO2 keys or PKI smartcards) instead of SMS OTPs for all staff accessing SWIFT interfaces, core banking systems, and remote VPNs?",
+        question_ar: "هل يفرض بنك HSBC المصادقة متعددة العوامل المدعومة بأجهزة (مفاتيح FIDO2 أو البطاقات الذكية PKI) بدلاً من رسائل SMS لجميع الموظفين الذين يصلون إلى واجهات SWIFT والأنظمة المصرفية الأساسية والشبكة الافتراضية الخاصة؟",
+        actions_en: [
+          "Check Conditional Access policies in Entra ID / IAM to verify SMS and voice-call OTPs are disabled for privileged and payment roles.",
+          "Review SWIFT Alliance Access login logs to confirm hardware token or PKI authentication on every operator session.",
+          "Migrate any regional branch VPN accounts still relying on SMS OTPs to FIDO2 hardware keys."
+        ],
+        actions_ar: [
+          "مراجعة سياسات الوصول المشروط في نظام إدارة الهوية للتأكد من تعطيل رموز SMS والمكالمات الصوتية للأدوار الحساسة.",
+          "فحص سجلات دخول مشغلي SWIFT Alliance للتأكد من طلب الرمز المادي أو شهادة PKI في كل جلسة.",
+          "ترحيل أي حسابات VPN إقليمية لا تزال تعتمد على رسائل SMS إلى مفاتيح أمان FIDO2."
+        ],
+        risk: "High",
+        urgency: "Immediate (24-72 Hours)",
+        stakeholder_en: "Global IAM & SWIFT Operations Team",
+        stakeholder_ar: "فريق إدارة الهوية وعمليات SWIFT العالمية",
+        justification_en: "SIM-swapping and AitM phishing proxies easily bypass SMS OTPs. Compromising a single SWIFT or treasury operator account can lead to unauthorized cross-border wire transfers.",
+        justification_ar: "يمكن لهجمات تبديل شرائح SIM والتصيد الوسيط تجاوز رموز SMS بسهولة، وقد يؤدي اختراق حساب مشغل واحد في SWIFT أو الخزينة إلى تحويلات دولية غير مصرح بها.",
+        clause_detail_en: "SWIFT CSCF Control 4.2 requires MFA for all user accounts accessing SWIFT infrastructure using independent authentication factors resistant to replay. ISO/IEC 27001:2022 A.8.5 requires secure authentication technologies aligned with asset sensitivity.",
+        clause_detail_ar: "يتطلب ضابط SWIFT CSCF 4.2 مصادقة متعددة العوامل لجميع حسابات المستخدمين التي تصل إلى بنية SWIFT باستخدام عوامل مستقلة، كما يفرض ISO/IEC 27001:2022 A.8.5 تقنيات مصادقة آمنة تتناسب مع حساسية الأصول."
+      },
+      {
+        id: "AUD-02",
+        owner: "Youssef Mohamed Mahmoud",
+        domain_en: "Access Control & Identity Management",
+        domain_ar: "التحكم في الوصول وإدارة الهوية",
+        tldr_en: "Privileged Access Management (PAM) with Just-in-Time elevation and session recording",
+        tldr_ar: "إدارة الوصول المميز (PAM) مع رفع الصلاحيات عند الحاجة وتسجيل الجلسات",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.8.2", name: "Privileged Access Rights", url: "https://www.iso.org/standard/27001" },
+          { code: "SWIFT CSCF 1.2", name: "Operating System Privileged Account Control", url: "https://www.swift.com/myswift/customer-security-programme-csp" },
+          { code: "PCI DSS v4.0 Req 7.2", name: "Access to System Components Appropriately Defined and Assigned", url: "https://www.pcisecuritystandards.org/" }
+        ],
+        question_en: "Are Domain Admin, DBA, and hypervisor root credentials stored in a PAM vault (such as CyberArk) with time-bound Just-in-Time (JIT) approval and full session recording?",
+        question_ar: "هل يتم حفظ بيانات اعتماد مسؤولي النطاق وقواعد البيانات والخوادم الافتراضية داخل خزينة PAM (مثل CyberArk) مع منح الصلاحيات لفترة محددة وتسجيل الجلسات بالكامل؟",
+        actions_en: [
+          "Audit Active Directory groups and Linux sudoers files to identify any standing privileged accounts outside the PAM vault.",
+          "Confirm automatic credential rotation immediately after each privileged check-out session.",
+          "Remove standing root/admin privileges and require ticket-linked JIT elevation with dual approval for payment databases."
+        ],
+        actions_ar: [
+          "تدقيق مجموعات Active Directory وملفات sudoers في Linux لتحديد أي حسابات مميزة دائمة خارج خزينة PAM.",
+          "التأكد من التدوير التلقائي لكلمات المرور فور انتهاء كل جلسة وصول مميز.",
+          "إلغاء الصلاحيات الدائمة للمسؤولين وفرض الرفع المؤقت المرتبط بتذاكر العمل وموافقة مزدوجة لقواعد بيانات الدفع."
+        ],
+        risk: "High",
+        urgency: "High (1-2 Weeks)",
+        stakeholder_en: "Privileged Access & Platform Engineering",
+        stakeholder_ar: "فريق هندسة المنصات والوصول المميز",
+        justification_en: "Standing admin accounts are the primary target for lateral movement after an initial workstation compromise. PAM isolation stops attackers from gaining domain-wide control.",
+        justification_ar: "تعد الحسابات الإدارية الدائمة الهدف الأول للحركة الجانبية بعد اختراق أي جهاز طرفي، ويمنع عزلها عبر PAM المهاجم من السيطرة الكاملة على الشبكة.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.8.2 mandates strict restriction, allocation, and monitoring of privileged access rights. SWIFT CSCF 1.2 requires restricting OS privileged accounts to minimum necessary staff and logging all activity.",
+        clause_detail_ar: "يلزم معيار ISO/IEC 27001:2022 A.8.2 بتقييد ومراقبة حقوق الوصول المميزة بدقة، ويتطلب SWIFT CSCF 1.2 قصر حسابات نظام التشغيل المميزة على الحد الأدنى من الموظفين وتسجيل أنشطتهم."
+      },
+      {
+        id: "AUD-03",
+        owner: "Youssef Mohamed Mahmoud",
+        domain_en: "Access Control & Identity Management",
+        domain_ar: "التحكم في الوصول وإدارة الهوية",
+        tldr_en: "Maker-Checker segregation of duties on payment creation and approval",
+        tldr_ar: "الفصل بين المهام (المُنشئ والمُعتمد) في إنشاء واعتماد التحويلات المالية",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.5.3", name: "Segregation of Duties", url: "https://www.iso.org/standard/27001" },
+          { code: "SWIFT CSCF 2.9", name: "Transaction Business Controls", url: "https://www.swift.com/myswift/customer-security-programme-csp" },
+          { code: "CBE EG-FinCSF PR.AA-05", name: "Access Permissions & Least Privilege", url: "https://www.cbe.org.eg/" }
+        ],
+        question_en: "Do HSBC payment portals and SWIFT workflows technically block the same user from creating, modifying, and approving high-value transfers or beneficiary changes?",
+        question_ar: "هل تمنع بوابات الدفع وسير عمل SWIFT في البنك تقنياً نفس المستخدم من إنشاء وتعديل واعتماد التحويلات عالية القيمة أو بيانات المستفيدين؟",
+        actions_en: [
+          "Review RBAC role matrices in core payment engines to confirm mutually exclusive Maker and Checker assignments.",
+          "Test in a staging environment whether a Maker account can approve its own batch or edit beneficiary IBANs after approval.",
+          "Enforce dual authorization and daily transfer velocity caps on outbound treasury payments."
+        ],
+        actions_ar: [
+          "مراجعة مصفوفات الصلاحيات (RBAC) في أنظمة الدفع الأساسية للتأكد من الفصل التام بين أدوار الإنشاء والاعتماد.",
+          "اختبار في بيئة التجارب ما إذا كان بإمكان المُنشئ اعتماد دفعته الخاصة أو تعديل رقم IBAN للمستفيد بعد الموافقة.",
+          "فرض التفويض المزدوج وحدود السرعة اليومية على التحويلات الصادرة."
+        ],
+        risk: "High",
+        urgency: "Immediate (24-72 Hours)",
+        stakeholder_en: "Payment Operations & Core Banking IAM",
+        stakeholder_ar: "عمليات المدفوعات وإدارة الهوية للأنظمة المصرفية",
+        justification_en: "Without enforced four-eyes segregation of duties, a single compromised insider account or hijacked session could initiate and release fraudulent SWIFT payment messages.",
+        justification_ar: "بدون تطبيق مبدأ الفصل بين المهام، يمكن لحساب داخلي مخترق واحد أو جلسة مستولى عليها إنشاء وإرسال تعليمات تحويل احتيالية عبر SWIFT.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.5.3 requires separating conflicting duties to reduce opportunities for unauthorized modification or misuse. SWIFT CSCF 2.9 mandates business controls to prevent unauthorized financial transactions.",
+        clause_detail_ar: "يتطلب ISO/IEC 27001:2022 A.5.3 فصل المهام المتعارضة لتقليل فرص التعديل غير المصرح به، ويفرض SWIFT CSCF 2.9 ضوابط أعمال لمنع المعاملات المالية غير المصرح بها."
+      },
+      {
+        id: "AUD-04",
+        owner: "Youssef Mohamed Mahmoud",
+        domain_en: "Access Control & Identity Management",
+        domain_ar: "التحكم في الوصول وإدارة الهوية",
+        tldr_en: "Automated HR offboarding and immediate access revocation for leavers",
+        tldr_ar: "أتمتة إجراءات إنهاء الخدمة والإلغاء الفوري لصلاحيات المغادرين",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.5.16 & A.5.18", name: "Identity Management & Access Rights", url: "https://www.iso.org/standard/27001" },
+          { code: "NIST CSF 2.0 PR.AA-01", name: "Identities and credentials for authorized users are managed", url: "https://www.nist.gov/cyberframework" },
+          { code: "PCI DSS v4.0 Req 8.2.6", name: "Revoke Access for Terminated Users Immediately", url: "https://www.pcisecuritystandards.org/" }
+        ],
+        question_en: "Is HSBC's IAM platform linked directly to HR systems so terminated staff and contractors have all Active Directory, SSO, and database sessions revoked within 1 hour of offboarding?",
+        question_ar: "هل منصة إدارة الهوية في البنك مرتبطة مباشرة بنظام الموارد البشرية بحيث يتم إلغاء جميع جلسات Active Directory وSSO وقواعد البيانات للموظفين والمتعاقدين المغادرين خلال ساعة واحدة؟",
+        actions_en: [
+          "Cross-check last quarter's HR termination list against active AD, VPN, and cloud IAM accounts to spot orphan accounts.",
+          "Verify quarterly access recertification reviews completed by regional department managers.",
+          "Configure automated HR webhook triggers to disable accounts and revoke active OAuth/SAML sessions upon offboarding."
+        ],
+        actions_ar: [
+          "مطابقة قائمة إنهاء الخدمة من الموارد البشرية للربع الأخير مع الحسابات النشطة في AD وVPN والسحابة لاكتشاف أي حسابات يتيمة.",
+          "التحقق من مراجعات إعادة اعتماد الصلاحيات ربع السنوية لمديري الأقسام الإقليمية.",
+          "تفعيل مشغلات آلية من نظام الموارد البشرية لتعطيل الحسابات وإلغاء رموز الجلسات النشطة فوراً عند إنهاء الخدمة."
+        ],
+        risk: "High",
+        urgency: "High (1-2 Weeks)",
+        stakeholder_en: "Enterprise IAM & HR Security Operations",
+        stakeholder_ar: "إدارة الهوية المؤسسية وأمن الموارد البشرية",
+        justification_en: "Orphaned contractor and ex-employee accounts create silent backdoors into internal banking networks and violate PCI DSS and banking audit rules.",
+        justification_ar: "تشكل حسابات المتعاقدين والموظفين السابقين غير المعطلة أبواباً خلفية صامتة إلى الشبكة المصرفية وتؤدي إلى مخالفات تنظيمية.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.5.18 requires removing or adjusting access rights upon termination or role change. PCI DSS v4.0 Req 8.2.6 explicitly mandates immediate revocation of access for terminated users.",
+        clause_detail_ar: "يتطلب ISO/IEC 27001:2022 A.5.18 إزالة أو تعديل حقوق الوصول فور انتهاء الخدمة أو تغيير الدور، كما ينص PCI DSS v4.0 Req 8.2.6 على الإلغاء الفوري لصلاحيات المستخدمين المنتهية خدماتهم."
+      },
+      {
+        id: "AUD-05",
+        owner: "Youssef Mohamed Mahmoud",
+        domain_en: "Access Control & Identity Management",
+        domain_ar: "التحكم في الوصول وإدارة الهوية",
+        tldr_en: "Hardened operator workstations and physical safe custody for SWIFT tokens",
+        tldr_ar: "محطات عمل محصنة للمشغلين وحفظ مادي آمن لرموز مصادقة SWIFT",
+        standards: [
+          { code: "SWIFT CSCF 5.2", name: "Token Management (Mandatory)", url: "https://www.swift.com/myswift/customer-security-programme-csp" },
+          { code: "SWIFT CSCF 2.6", name: "Operator Session Confidentiality and Integrity", url: "https://www.swift.com/myswift/customer-security-programme-csp" },
+          { code: "ISO/IEC 27001:2022 A.5.17", name: "Authentication Information", url: "https://www.iso.org/standard/27001" }
+        ],
+        question_en: "Are SWIFT hardware tokens stored in locked physical safes when unused, and are operator PCs blocked from general internet browsing and corporate email?",
+        question_ar: "هل يتم تخزين رموز المصادقة المادية لنظام SWIFT داخل خزائن مقفلة عند عدم الاستخدام، وهل يتم حظر تصفح الإنترنت العام والبريد الإلكتروني على أجهزة المشغلين؟",
+        actions_en: [
+          "Inspect physical token sign-out logs and dual-custody safe procedures in the payment operations room.",
+          "Check screen-lock idle timeouts (5 minutes or less) and browser/email isolation on SWIFT operator terminals.",
+          "Issue individual named tokens to eliminate any shared shift tokens."
+        ],
+        actions_ar: [
+          "فحص سجلات عهدة الرموز المادية وإجراءات الخزائن ذات الحراسة المزدوجة في غرفة عمليات الدفع.",
+          "التحقق من مهلة قفل الشاشة التلقائي (5 دقائق أو أقل) وعزل المتصفح والبريد الإلكتروني عن محطات مشغلي SWIFT.",
+          "تخصيص رموز فردية باسم كل مشغل لإلغاء أي رموز مشتركة بين الورديات."
+        ],
+        risk: "Medium",
+        urgency: "High (1-2 Weeks)",
+        stakeholder_en: "Payment Operations & Physical Security",
+        stakeholder_ar: "عمليات المدفوعات والأمن المادي",
+        justification_en: "If an operator opens external emails or web links on the same PC used to approve SWIFT messages, a single phishing payload can hijack an active session.",
+        justification_ar: "إذا استخدم المشغل البريد الإلكتروني أو الإنترنت العام على نفس الجهاز المخصص لاعتماد رسائل SWIFT، فقد يؤدي رابط تصيد واحد إلى اختطاف الجلسة.",
+        clause_detail_en: "SWIFT CSCF 5.2 mandates personal accountability, secure physical storage when unused, and immediate revocation of lost tokens. Control 2.6 protects operator session confidentiality and integrity.",
+        clause_detail_ar: "يفرض SWIFT CSCF 5.2 المساءلة الفردية والتخزين المادي الآمن للرموز عند عدم الاستخدام، بينما يحمي الضابط 2.6 سرية وسلامة جلسات المشغلين."
+      },
+      {
+        id: "AUD-06",
+        owner: "Youssef Mohamed Mahmoud",
+        domain_en: "Access Control & Identity Management",
+        domain_ar: "التحكم في الوصول وإدارة الهوية",
+        tldr_en: "Secrets vaulting and 90-day credential rotation for APIs and service accounts",
+        tldr_ar: "حفظ الأسرار وتدوير بيانات الاعتماد كل 90 يوماً لحسابات الخدمة وواجهات API",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.5.17", name: "Authentication Information", url: "https://www.iso.org/standard/27001" },
+          { code: "PCI DSS v4.0 Req 8.6.3", name: "Application/System Account Passwords Protected & Changed Periodically", url: "https://www.pcisecuritystandards.org/" },
+          { code: "NIST CSF 2.0 PR.AA-02", name: "Identities are proofed and bound to credentials", url: "https://www.nist.gov/cyberframework" }
+        ],
+        question_en: "Are database connection strings, microservice API keys, and service account passwords stored in a secrets manager (e.g., HashiCorp Vault) rather than hardcoded in Git repositories?",
+        question_ar: "هل يتم تخزين سلاسل اتصال قواعد البيانات ومفاتيح API للخدمات المصغرة وكلمات مرور حسابات الخدمة في مدير أسرار (مثل HashiCorp Vault) بدلاً من كتابتها في مستودعات Git؟",
+        actions_en: [
+          "Run automated secret-scanning tools across internal GitLab/GitHub repositories to catch hardcoded tokens or keys.",
+          "Audit service accounts in Active Directory that have 'Password Never Expires' enabled.",
+          "Migrate static service credentials to short-lived dynamic secrets with automated 90-day rotation."
+        ],
+        actions_ar: [
+          "تشغيل أدوات فحص الأسرار الآلية عبر مستودعات Git الداخلية لاكتشاف أي مفاتيح أو رموز مكتوبة داخل الكود.",
+          "تدقيق حسابات الخدمة في Active Directory التي تحمل خيار عدم انتهاء صلاحية كلمة المرور.",
+          "ترحيل بيانات الاعتماد الثابتة إلى أسرار ديناميكية قصيرة العمر مع تدوير آلي كل 90 يوماً."
+        ],
+        risk: "Medium",
+        urgency: "Medium (1-3 Months)",
+        stakeholder_en: "DevSecOps & Middleware Engineering",
+        stakeholder_ar: "فريق DevSecOps وهندسة البرمجيات الوسيطة",
+        justification_en: "Leaked service account keys bypass interactive MFA controls and allow automated extraction of customer financial records across internal microservices.",
+        justification_ar: "تتجاوز بيانات اعتماد حسابات الخدمة المسربة ضوابط المصادقة متعددة العوامل وتسمح بسحب السجلات المالية للعملاء آلياً عبر الخدمات المصغرة.",
+        clause_detail_en: "PCI DSS v4.0 Requirement 8.6.3 mandates that passwords and passphrases for application and system accounts are protected against misuse and changed periodically.",
+        clause_detail_ar: "ينص متطلب PCI DSS v4.0 8.6.3 على حماية كلمات مرور حسابات التطبيقات والأنظمة من إساءة الاستخدام وتغييرها دورياً."
+      },
+      {
+        id: "AUD-07",
+        owner: "Youssef Mohamed Mahmoud",
+        domain_en: "Network & Infrastructure Security",
+        domain_ar: "أمن الشبكات والبنية التحتية",
+        tldr_en: "Network segmentation isolating the SWIFT Secure Zone from corporate IT LAN",
+        tldr_ar: "تجزئة الشبكة لعزل منطقة SWIFT الآمنة عن شبكة تكنولوجيا المعلومات المؤسسية",
+        standards: [
+          { code: "SWIFT CSCF 1.1 & 1.4", name: "SWIFT Environment Protection & Restriction of Internet Access", url: "https://www.swift.com/myswift/customer-security-programme-csp" },
+          { code: "ISO/IEC 27001:2022 A.8.22", name: "Segregation in Networks", url: "https://www.iso.org/standard/27001" }
+        ],
+        question_en: "Is HSBC's SWIFT messaging environment isolated inside a dedicated Secure Zone protected by stateful firewalls and jump hosts, with zero direct internet access?",
+        question_ar: "هل بيئة رسائل SWIFT في البنك معزولة داخل منطقة آمنة مخصصة محمية بجدران حماية وخوادم قفز (Jump Hosts) دون أي اتصال مباشر بالإنترنت؟",
+        actions_en: [
+          "Review network diagrams and firewall ACLs controlling traffic into and out of the SWIFT Secure Zone.",
+          "Confirm that outbound internet routing from SWIFT servers is blocked at both firewall and proxy layers.",
+          "Remove any shared Active Directory domain controllers bridging the general office LAN and the SWIFT zone."
+        ],
+        actions_ar: [
+          "فحص مخططات الشبكة وقوائم التحكم في الوصول (ACLs) لجدران الحماية التي تحكم حركة المرور إلى منطقة SWIFT الآمنة.",
+          "التأكد من حظر الاتصال الصادر بالإنترنت من خوادم SWIFT على مستوى جدار الحماية والوكيل.",
+          "إزالة أي وحدات تحكم نطاق Active Directory مشتركة تربط شبكة المكاتب العامة بمنطقة SWIFT."
+        ],
+        risk: "High",
+        urgency: "Immediate (24-72 Hours)",
+        stakeholder_en: "Core Network Architecture & SWIFT Infrastructure",
+        stakeholder_ar: "هندسة الشبكات الأساسية وبنية SWIFT التحتية",
+        justification_en: "Major bank heists have succeeded when attackers pivoted from compromised office PCs directly into poorly segmented SWIFT servers.",
+        justification_ar: "نجحت السرقات المصرفية الكبرى عندما تمكن المهاجمون من الانتقال من أجهزة المكاتب المخترقة مباشرة إلى خوادم SWIFT غير المعزولة.",
+        clause_detail_en: "SWIFT CSCF 1.1 requires separating SWIFT components from general enterprise IT environments via dedicated firewalls/VLANs, and Control 1.4 restricts direct internet access from the secure zone.",
+        clause_detail_ar: "يتطلب SWIFT CSCF 1.1 فصل مكونات SWIFT عن بيئة تقنية المعلومات العامة عبر جدران حماية وشبكات VLAN مخصصة، ويقيد الضابط 1.4 الوصول المباشر للإنترنت."
+      },
+      {
+        id: "AUD-08",
+        owner: "Youssef Mohamed Mahmoud",
+        domain_en: "Network & Infrastructure Security",
+        domain_ar: "أمن الشبكات والبنية التحتية",
+        tldr_en: "PCI DSS Cardholder Data Environment (CDE) isolation and default-deny firewall rules",
+        tldr_ar: "عزل بيئة بيانات حاملي البطاقات (CDE) وتطبيق قواعد الرفض الافتراضي",
+        standards: [
+          { code: "PCI DSS v4.0 Req 1.2 & 1.3", name: "Network Security Controls Configured & Restricted Inbound/Outbound Traffic", url: "https://www.pcisecuritystandards.org/" },
+          { code: "ISO/IEC 27001:2022 A.8.20", name: "Network Controls", url: "https://www.iso.org/standard/27001" }
+        ],
+        question_en: "Are all card-processing servers and payment switches isolated inside a documented Cardholder Data Environment (CDE) with semi-annually reviewed default-deny firewall rules?",
+        question_ar: "هل جميع خوادم معالجة البطاقات ومفاتيح الدفع معزولة داخل بيئة بيانات حاملي البطاقات (CDE) موثقة مع مراجعة قواعد جدار الحماية كل ستة أشهر؟",
+        actions_en: [
+          "Inspect semi-annual firewall rule review tickets and check for overly broad 'ANY-ANY' or shadowed rules.",
+          "Verify untrusted networks cannot open direct connections to CDE databases without passing through a DMZ proxy.",
+          "Remove obsolete firewall rules and enable automated firewall configuration checks."
+        ],
+        actions_ar: [
+          "فحص تذاكر مراجعة قواعد جدار الحماية نصف السنوية والبحث عن أي قواعد متساهلة مثل ANY-ANY.",
+          "التأكد من عدم قدرة الشبكات غير الموثوقة على الاتصال المباشر بقواعد بيانات CDE دون المرور عبر منطقة DMZ.",
+          "حذف قواعد جدار الحماية المهجورة وتفعيل الفحص الآلي لإعدادات الجدران."
+        ],
+        risk: "High",
+        urgency: "High (1-2 Weeks)",
+        stakeholder_en: "Network Security Operations & Card Issuing IT",
+        stakeholder_ar: "عمليات أمن الشبكات وتقنية إصدار البطاقات",
+        justification_en: "Proper CDE segmentation limits PCI DSS audit scope and stops malware in branch networks from sniffing card authorization traffic.",
+        justification_ar: "يقلل عزل بيئة CDE من نطاق تدقيق PCI DSS ويمنع البرمجيات الخبيثة في شبكات الفروع من اعتراض حركة تفويض البطاقات.",
+        clause_detail_en: "PCI DSS v4.0 Requirements 1.2 and 1.3 require Network Security Controls to restrict inbound and outbound CDE traffic to authorized business ports and protocols, reviewed every six months.",
+        clause_detail_ar: "تتطلب متطلبات PCI DSS v4.0 1.2 و1.3 ضبط ضوابط أمن الشبكة لتقييد حركة المرور الواردة والصادرة إلى بيئة CDE على المنافذ والبروتوكولات المصرح بها ومراجعتها كل 6 أشهر."
+      },
+      {
+        id: "AUD-09",
+        owner: "Youssef Mohamed Mahmoud",
+        domain_en: "Network & Infrastructure Security",
+        domain_ar: "أمن الشبكات والبنية التحتية",
+        tldr_en: "Open Banking & mobile API gateways secured with mTLS, OAuth2, and WAF",
+        tldr_ar: "حماية بوابات واجهات برمجة التطبيقات للخدمات المصرفية المفتوحة والمحمولة عبر mTLS وOAuth2 وWAF",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.8.21 & A.8.22", name: "Security of Network Services & Network Segregation", url: "https://www.iso.org/standard/27001" },
+          { code: "NIST CSF 2.0 PR.IR-01", name: "Networks and environments are protected from unauthorized logical access", url: "https://www.nist.gov/cyberframework" },
+          { code: "CBE EG-FinCSF PR.DS-02", name: "Data-in-Transit Protection", url: "https://www.cbe.org.eg/" }
+        ],
+        question_en: "Do HSBC's Open Banking and mobile banking APIs enforce Mutual TLS (mTLS) client certificates, short-lived OAuth2 tokens, and OWASP API Top-10 WAF filtering?",
+        question_ar: "هل تفرض واجهات برمجة التطبيقات للخدمات المصرفية المفتوحة وتطبيقات الهاتف شهادات عميل mTLS، ورموز OAuth2 قصيرة العمر، وفحص جدار WAF ضد ثغرات OWASP API؟",
+        actions_en: [
+          "Check API gateway policies for Broken Object Level Authorization (BOLA) protections and per-client rate limits.",
+          "Confirm third-party FinTech API consumers authenticate using valid X.509 client certificates.",
+          "Disable unauthenticated introspection endpoints and enable credential-stuffing protection on login APIs."
+        ],
+        actions_ar: [
+          "فحص سياسات بوابة API للتحقق من الحماية ضد ثغرات تفويض الكائنات (BOLA) وتحديد معدل الطلبات لكل عميل.",
+          "التحقق من مصادقة مزودي التكنولوجيا المالية الخارجيين باستخدام شهادات X.509 صالحة.",
+          "تعطيل نقاط النهاية الاستكشافية غير المصادق عليها وتفعيل الحماية ضد هجمات حشو بيانات الاعتماد."
+        ],
+        risk: "High",
+        urgency: "High (1-2 Weeks)",
+        stakeholder_en: "Digital Channels & API Platform Security",
+        stakeholder_ar: "أمن القنوات الرقمية ومنصات API",
+        justification_en: "Public retail and Open Banking APIs are constant targets for BOLA/IDOR flaws and credential stuffing that can leak balances or trigger unauthorized transfers.",
+        justification_ar: "تتعرض واجهات الخدمات المصرفية المفتوحة وتطبيقات الهاتف لفحص مستمر بحثاً عن ثغرات BOLA وهجمات حشو بيانات الاعتماد، مما قد يكشف أرصدة العملاء أو ينفذ تحويلات غير مصرح بها.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.8.21 requires security mechanisms, service levels, and management requirements of all network services to be identified, implemented, and monitored.",
+        clause_detail_ar: "يتطلب ISO/IEC 27001:2022 A.8.21 تحديد وتنفيذ ومراقبة آليات الأمان ومستويات الخدمة لجميع خدمات الشبكة."
+      },
+      {
+        id: "AUD-10",
+        owner: "Youssef Mohamed Mahmoud",
+        domain_en: "Network & Infrastructure Security",
+        domain_ar: "أمن الشبكات والبنية التحتية",
+        tldr_en: "Always-on DDoS scrubbing and redundant anycast DNS",
+        tldr_ar: "حماية دائمة ضد هجمات حجب الخدمة DDoS مع مرونة DNS متعددة المناطق",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.8.14", name: "Redundancy of Information Processing Facilities", url: "https://www.iso.org/standard/27001" },
+          { code: "NIST CSF 2.0 PR.IR-04", name: "Adequate resource capacity to ensure availability is maintained", url: "https://www.nist.gov/cyberframework" }
+        ],
+        question_en: "Are HSBC's public banking portals, DNS servers, and payment gateways protected by multi-terabit DDoS scrubbing centers with automated traffic diversion under 60 seconds?",
+        question_ar: "هل بوابات البنك العامة وخوادم DNS وبوابات الدفع محمية بمراكز تنقية هجمات DDoS مع تحويل تلقائي لحركة المرور في أقل من 60 ثانية؟",
+        actions_en: [
+          "Review reports from the latest Layer-7 HTTP flood and volumetric DDoS stress test.",
+          "Verify DNSSEC signing and secondary authoritative DNS provider redundancy.",
+          "Tighten origin-IP firewall rules so attackers cannot bypass the DDoS scrubbing proxy."
+        ],
+        actions_ar: [
+          "مراجعة تقارير أحدث اختبار إجهاد لمحاكاة هجمات DDoS الحجمية وهجمات الطبقة السابعة HTTP.",
+          "التحقق من توقيع DNSSEC وتنوع مزودي خدمة DNS المعتمدين.",
+          "تشديد قواعد جدار الحماية لإخفاء عناوين IP الأصلية للخوادم حتى لا يتمكن المهاجمون من تجاوز وكيل الحماية."
+        ],
+        risk: "Medium",
+        urgency: "Medium (1-3 Months)",
+        stakeholder_en: "Global Infrastructure & Edge Network Team",
+        stakeholder_ar: "فريق البنية التحتية العالمية والشبكات الطرفية",
+        justification_en: "DDoS campaigns targeting global banks can take customer online banking offline and trigger regulatory operational resilience reviews.",
+        justification_ar: "يمكن لحملات DDoS الموجهة ضد البنوك العالمية أن توقف الخدمات المصرفية عبر الإنترنت وتستدعي مراجعات الجهات الرقابية.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.8.14 mandates implementing information processing facilities with redundancy sufficient to meet availability requirements.",
+        clause_detail_ar: "يلزم ISO/IEC 27001:2022 A.8.14 بتوفير مرافق معالجة معلومات ذات تكرار كافٍ لتلبية متطلبات التوافر."
+      },
+      {
+        id: "AUD-11",
+        owner: "Youssef Mohamed Mahmoud",
+        domain_en: "Network & Infrastructure Security",
+        domain_ar: "أمن الشبكات والبنية التحتية",
+        tldr_en: "802.1X Network Access Control (NAC) and rogue Wi-Fi detection in branches",
+        tldr_ar: "التحكم في الوصول إلى الشبكة عبر 802.1X واكتشاف نقاط Wi-Fi الدخيلة في الفروع",
+        standards: [
+          { code: "PCI DSS v4.0 Req 11.2", name: "Wireless Access Points Identified and Monitored", url: "https://www.pcisecuritystandards.org/" },
+          { code: "ISO/IEC 27001:2022 A.8.20", name: "Network Controls", url: "https://www.iso.org/standard/27001" }
+        ],
+        question_en: "Do HSBC offices and retail branches enforce certificate-based 802.1X port authentication on Ethernet jacks alongside continuous rogue wireless access point scanning?",
+        question_ar: "هل تفرض مكاتب وفروع البنك مصادقة المنافذ المستندة إلى الشهادات 802.1X على منافذ الشبكة السلكية إلى جانب الفحص المستمر لنقاط Wi-Fi الدخيلة؟",
+        actions_en: [
+          "Test plugging an unmanaged laptop into a branch meeting room Ethernet port to confirm quarantine VLAN assignment.",
+          "Review quarterly wireless IDS rogue access point alerts across regional branches.",
+          "Disable unused switch ports in customer-accessible lobby and meeting areas."
+        ],
+        actions_ar: [
+          "اختبار توصيل جهاز غير مدار بمنفذ شبكة في غرفة اجتماعات بأحد الفروع للتحقق من عزله في شبكة VLAN للحجر.",
+          "مراجعة تنبيهات أنظمة كشف الشبكات اللاسلكية الدخيلة ربع السنوية عبر الفروع الإقليمية.",
+          "تعطيل منافذ المحولات غير المستخدمة في مناطق استقبال العملاء وقاعات الاجتماعات."
+        ],
+        risk: "Low",
+        urgency: "Medium (1-3 Months)",
+        stakeholder_en: "Branch Network Operations & Physical Security",
+        stakeholder_ar: "عمليات شبكات الفروع والأمن المادي",
+        justification_en: "Unauthenticated Ethernet ports in public bank branches let a visitor plug a rogue device directly onto the internal LAN.",
+        justification_ar: "تسمح منافذ الشبكة غير المحمية بالمصادقة في الفروع للزوار بتوصيل أجهزة غير مصرح بها مباشرة بالشبكة الداخلية للبنك.",
+        clause_detail_en: "PCI DSS v4.0 Requirement 11.2 requires authorized and unauthorized wireless access points to be managed and monitored at least quarterly to detect rogue devices.",
+        clause_detail_ar: "يتطلب PCI DSS v4.0 11.2 إدارة ومراقبة نقاط الوصول اللاسلكية المصرح بها وغير المصرح بها مرة واحدة على الأقل كل ربع سنة لاكتشاف الأجهزة الدخيلة."
+      },
+      {
+        id: "AUD-12",
+        owner: "Shady Hany",
+        domain_en: "Asset & Vulnerability Management",
+        domain_ar: "إدارة الأصول والثغرات الأمنية",
+        tldr_en: "Up-to-date enterprise CMDB with assigned owners for all servers and cloud assets",
+        tldr_ar: "قاعدة بيانات إدارة التكوين (CMDB) محدثة مع مالك مسؤول لكل خادم وأصل سحابي",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.5.9", name: "Inventory of Information and Other Associated Assets", url: "https://www.iso.org/standard/27001" },
+          { code: "NIST CSF 2.0 ID.AM-01 & ID.AM-02", name: "Inventories of Hardware, Software, and Services Maintained", url: "https://www.nist.gov/cyberframework" }
+        ],
+        question_en: "Does HSBC maintain an automated Configuration Management Database (CMDB) linking every server, database, container, and external domain to an accountable owner and criticality tier?",
+        question_ar: "هل يحتفظ البنك بقاعدة بيانات إدارة تكوين (CMDB) مؤتمتة تربط كل خادم وقاعدة بيانات وحاوية ونطاق خارجي بمالك مسؤول وتصنيف أهمية؟",
+        actions_en: [
+          "Compare EDR agent check-in counts and cloud billing inventories against CMDB records to spot shadow IT assets.",
+          "Verify that all Tier-0 and Tier-1 payment and core banking assets are tagged with data classification levels.",
+          "Connect cloud discovery connectors (AWS/Azure/GCP) into ServiceNow CMDB for daily synchronization."
+        ],
+        actions_ar: [
+          "مقارنة أعداد وكلاء EDR وقوائم الفوترة السحابية مع سجلات CMDB لتحديد أي أصول غير مسجلة.",
+          "التحقق من وسم جميع أصول الدفع والخدمات المصرفية الأساسية بمستويات تصنيف البيانات.",
+          "ربط موصلات الاكتشاف السحابي الآلي مع قاعدة بيانات CMDB للمزامنة اليومية."
+        ],
+        risk: "Medium",
+        urgency: "Medium (1-3 Months)",
+        stakeholder_en: "IT Asset Management & Enterprise Architecture",
+        stakeholder_ar: "إدارة أصول تقنية المعلومات والهندسة المؤسسية",
+        justification_en: "A global bank cannot patch or monitor unrecorded cloud instances or forgotten subdomains missing from its central asset inventory.",
+        justification_ar: "لا يمكن لأي بنك عالمي ترقيع أو مراقبة الخوادم السحابية غير المسجلة أو النطاقات الفرعية المنسية غير المدرجة في جرد الأصول المركزي.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.5.9 requires developing and maintaining an accurate inventory of information and other associated assets, including designated asset owners.",
+        clause_detail_ar: "يتطلب ISO/IEC 27001:2022 A.5.9 إنشاء وصيانة جرد دقيق للمعلومات والأصول المرتبطة بها مع تعيين مالك مسؤول لكل أصل."
+      },
+      {
+        id: "AUD-13",
+        owner: "Shady Hany",
+        domain_en: "Asset & Vulnerability Management",
+        domain_ar: "إدارة الأصول والثغرات الأمنية",
+        tldr_en: "Patching SLAs: 72 hours for actively exploited flaws and 14 days for Critical CVEs",
+        tldr_ar: "اتفاقيات مستوى خدمة للترقيع: 72 ساعة للثغرات المستغلة نشطاً و14 يوماً للثغرات الحرجة",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.8.8", name: "Management of Technical Vulnerabilities", url: "https://www.iso.org/standard/27001" },
+          { code: "SWIFT CSCF 2.2 & 2.7", name: "Security Updates & Vulnerability Scanning", url: "https://www.swift.com/myswift/customer-security-programme-csp" },
+          { code: "PCI DSS v4.0 Req 6.3.3", name: "Critical Security Patches Installed Within One Month", url: "https://www.pcisecuritystandards.org/" }
+        ],
+        question_en: "Are authenticated vulnerability scans run weekly across banking infrastructure, and are CISA KEV or CVSS >= 9.0 vulnerabilities patched within 72 hours to 14 days?",
+        question_ar: "هل يتم إجراء فحوصات الثغرات المصادق عليها أسبوعياً عبر البنية التحتية للبنك، وهل يتم ترقيع الثغرات الحرجة (CVSS >= 9.0) والمستغلة نشطاً خلال 72 ساعة إلى 14 يوماً؟",
+        actions_en: [
+          "Review the vulnerability backlog aged over 30 days on internet-facing gateways, VPN appliances, and CDE servers.",
+          "Verify credentialed scanning coverage (Qualys/Tenable) across Linux, Windows, and container registries.",
+          "Apply emergency virtual patching via WAF/IPS whenever a vendor patch requires extended testing."
+        ],
+        actions_ar: [
+          "فحص سجل الثغرات المتأخرة لأكثر من 30 يوماً على البوابات المتصلة بالإنترنت وأجهزة VPN وخوادم CDE.",
+          "التحقق من تغطية الفحص المصادق عليه عبر أنظمة Linux وWindows وسجلات الحاويات.",
+          "تطبيق الترقيع الافتراضي الطارئ عبر WAF/IPS عندما يتطلب التحديث الرسمي اختبارات توافق مطولة."
+        ],
+        risk: "High",
+        urgency: "Immediate (24-72 Hours)",
+        stakeholder_en: "Vulnerability Management & Patch Operations",
+        stakeholder_ar: "إدارة الثغرات الأمنية وعمليات التحديث",
+        justification_en: "Edge VPN appliances and web gateways are exploited within hours of public CVE disclosure by ransomware groups targeting financial institutions.",
+        justification_ar: "يتم استغلال أجهزة VPN الطرفية وبوابات الويب خلال ساعات من الإعلان عن الثغرات الحرجة من قبل عصابات الفدية التي تستهدف البنوك.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.8.8 requires timely identification of technical vulnerabilities and appropriate remediation. SWIFT CSCF 2.2 mandates timely application of security updates across all SWIFT components.",
+        clause_detail_ar: "يتطلب ISO/IEC 27001:2022 A.8.8 الاكتشاف الفوري للثغرات التقنية ومعالجتها، ويفرض SWIFT CSCF 2.2 التحديث الأمني السريع لجميع مكونات SWIFT."
+      },
+      {
+        id: "AUD-14",
+        owner: "Shady Hany",
+        domain_en: "Asset & Vulnerability Management",
+        domain_ar: "إدارة الأصول والثغرات الأمنية",
+        tldr_en: "CIS Benchmark server hardening and automated configuration drift monitoring",
+        tldr_ar: "تحصين الخوادم وقواعد البيانات وفق معايير CIS والمراقبة الآلية لانحراف الإعدادات",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.8.9", name: "Configuration Management", url: "https://www.iso.org/standard/27001" },
+          { code: "SWIFT CSCF 2.3", name: "System Hardening (Mandatory)", url: "https://www.swift.com/myswift/customer-security-programme-csp" },
+          { code: "PCI DSS v4.0 Req 2.2", name: "System Components Configured and Managed Securely", url: "https://www.pcisecuritystandards.org/" }
+        ],
+        question_en: "Are production server OS images, Kubernetes clusters, and core databases built from CIS Level-2 hardened templates with automated configuration drift alerts?",
+        question_ar: "هل يتم بناء صور أنظمة تشغيل الخوادم الإنتاجية وعناقيد Kubernetes وقواعد البيانات الأساسية من قوالب محصنة وفق معيار CIS المستوى الثاني مع تنبيهات انحراف الإعدادات؟",
+        actions_en: [
+          "Verify that insecure protocols (SMBv1, Telnet, FTP, SNMPv1/v2) and unused USB interfaces are disabled.",
+          "Check cloud security posture dashboards for drift alerts on production storage buckets and security groups.",
+          "Enforce Infrastructure-as-Code policy checks to block unhardened server deployments."
+        ],
+        actions_ar: [
+          "التحقق من تعطيل البروتوكولات القديمة غير الآمنة (SMBv1, Telnet, FTP) ومنافذ USB غير المستخدمة.",
+          "فحص لوحات مراقبة الامتثال السحابي للكشف عن أي انحراف في إعدادات حاويات التخزين ومجموعات الأمان.",
+          "فرض فحص السياسات في البنية التحتية ككود لمنع نشر أي خوادم غير محصنة."
+        ],
+        risk: "Medium",
+        urgency: "Medium (1-3 Months)",
+        stakeholder_en: "Server Engineering & Cloud Governance",
+        stakeholder_ar: "هندسة الخوادم وحوكمة السحابة",
+        justification_en: "Default vendor settings, public cloud buckets, and unhardened services allow attackers to escalate privileges without needing a zero-day exploit.",
+        justification_ar: "تسمح الإعدادات الافتراضية وحاويات التخزين المفتوحة والخدمات غير المحصنة للمهاجمين برفع صلاحياتهم دون الحاجة إلى ثغرات معقدة.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.8.9 mandates establishing, documenting, implementing, monitoring, and reviewing secure configurations for hardware, software, services, and networks.",
+        clause_detail_ar: "يلزم ISO/IEC 27001:2022 A.8.9 بإنشاء وتوثيق وتنفيذ ومراقبة الإعدادات الآمنة للأجهزة والبرمجيات والخدمات والشبكات."
+      },
+      {
+        id: "AUD-15",
+        owner: "Shady Hany",
+        domain_en: "Asset & Vulnerability Management",
+        domain_ar: "إدارة الأصول والثغرات الأمنية",
+        tldr_en: "Decommissioning plan and compensating controls for End-of-Life (EOL) OS and ATMs",
+        tldr_ar: "خطة إيقاف وضوابط تعويضية لأنظمة التشغيل وأجهزة الصراف الآلي المنتهية الدعم (EOL)",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.8.8 & A.8.19", name: "Vulnerability Management & Software Installation on Operational Systems", url: "https://www.iso.org/standard/27001" },
+          { code: "NIST CSF 2.0 ID.AM-08", name: "Systems, hardware, software, and services are managed throughout their life cycles", url: "https://www.nist.gov/cyberframework" }
+        ],
+        question_en: "Has HSBC inventoried all unsupported End-of-Life operating systems, legacy middleware, and ATM terminals, and applied strict network isolation plus Extended Security Updates (ESU) until retirement?",
+        question_ar: "هل حصر البنك جميع أنظمة التشغيل المنتهية الدعم والبرمجيات الوسيطة القديمة وأجهزة الصراف الآلي، وطبق عزلاً شبكياً صارماً وتحديثات أمان ممتدة (ESU) لحين إحالتها للتقاعد؟",
+        actions_en: [
+          "Query CMDB and vulnerability scanners for Windows Server 2012/2016, RHEL 7, or legacy ATM OS versions lacking vendor patches.",
+          "Confirm formal risk-acceptance sign-offs and active Extended Security Updates (ESU) contracts for systems awaiting migration.",
+          "Place remaining EOL ATM and branch controllers behind micro-segmented firewalls blocking all non-host traffic."
+        ],
+        actions_ar: [
+          "استعلام CMDB وماسحات الثغرات للبحث عن أنظمة تشغيل خوادم أو أجهزة صراف آلي قديمة لا تتلقى تحديثات أمنية.",
+          "التحقق من وجود موافقات قبول المخاطر وعقود التحديثات الأمنية الممتدة (ESU) للأنظمة قيد الترحيل.",
+          "وضع وحدات تحكم الصراف الآلي القديمة خلف جدران حماية معزولة تحظر أي اتصال خارج الخادم المركزي."
+        ],
+        risk: "High",
+        urgency: "High (1-2 Weeks)",
+        stakeholder_en: "Core Banking Modernization & ATM Operations",
+        stakeholder_ar: "تحديث الأنظمة المصرفية وعمليات الصراف الآلي",
+        justification_en: "Unsupported ATM operating systems and legacy middleware receive no public security patches, leaving them exposed to ATM jackpotting and network intrusion.",
+        justification_ar: "لا تتلقى أنظمة تشغيل الصراف الآلي والبرمجيات القديمة المنتهية الدعم أي تحديثات أمنية، مما يعرضها لهجمات سحب النقد غير المشروع والاختراق.",
+        clause_detail_en: "NIST CSF 2.0 ID.AM-08 requires managing hardware and software across their full lifecycle, including timely retirement or compensating protections when vendor support ends.",
+        clause_detail_ar: "يتطلب NIST CSF 2.0 ID.AM-08 إدارة الأجهزة والبرمجيات طوال دورة حياتها الكاملة بما في ذلك الإحالة للتقاعد أو تطبيق ضوابط تعويضية عند انتهاء دعم المورد."
+      },
+      {
+        id: "AUD-16",
+        owner: "Shady Hany",
+        domain_en: "Asset & Vulnerability Management",
+        domain_ar: "إدارة الأصول والثغرات الأمنية",
+        tldr_en: "Semi-annual independent penetration testing and segmentation validation",
+        tldr_ar: "اختبار اختراق مستقل نصف سنوي والتحقق من فعالية عزل الشبكة",
+        standards: [
+          { code: "PCI DSS v4.0 Req 11.4", name: "External and Internal Penetration Testing Performed Regularly", url: "https://www.pcisecuritystandards.org/" },
+          { code: "ISO/IEC 27001:2022 A.8.29", name: "Security Testing in Development and Acceptance", url: "https://www.iso.org/standard/27001" },
+          { code: "SWIFT CSCF 7.3A", name: "Penetration Testing (Advisory)", url: "https://www.swift.com/myswift/customer-security-programme-csp" }
+        ],
+        question_en: "Does HSBC conduct independent certified penetration tests at least semi-annually and after major payment releases, including segmentation validation for CDE and SWIFT zones?",
+        question_ar: "هل يجري البنك اختبارات اختراق مستقلة معتمدة مرة كل ستة أشهر على الأقل وبعد التحديثات الرئيسية لأنظمة الدفع، بما في ذلك اختبار عزل شبكات CDE وSWIFT؟",
+        actions_en: [
+          "Review executive summaries and remediation retest reports from the last two external and internal penetration tests.",
+          "Verify that CDE network segmentation testing was performed within the past 6 months.",
+          "Track all High and Critical pentest findings to closure with mandatory retesting before production release."
+        ],
+        actions_ar: [
+          "مراجعة الملخصات التنفيذية وتقارير إعادة الاختبار لآخر اختباري اختراق خارجي وداخلي.",
+          "التأكد من تنفيذ اختبار التحقق من عزل شبكة CDE خلال الأشهر الستة الماضية.",
+          "تتبع جميع نتائج اختبار الاختراق الحرجة والعالية مع إلزامية إعادة الاختبار قبل الاعتماد النهائي."
+        ],
+        risk: "Medium",
+        urgency: "Medium (1-3 Months)",
+        stakeholder_en: "Offensive Security & Assurance Team",
+        stakeholder_ar: "فريق الأمن الهجومي وضمان الجودة الأمنية",
+        justification_en: "Automated vulnerability scanners miss business-logic flaws (such as transfer race conditions or privilege chains) that only manual penetration testing finds.",
+        justification_ar: "تغفل ماسحات الثغرات الآلية عن ثغرات منطق الأعمال (مثل حالات التسابق في التحويلات المالية) التي لا يكتشفها إلا اختبار الاختراق اليدوي.",
+        clause_detail_en: "PCI DSS v4.0 Requirement 11.4 mandates external and internal penetration testing at least once every 12 months (every 6 months for service providers) plus segmentation validation.",
+        clause_detail_ar: "يلزم متطلب PCI DSS v4.0 11.4 بإجراء اختبارات اختراق خارجية وداخلية دورية بالإضافة إلى التحقق من فعالية ضوابط عزل الشبكة."
+      },
+      {
+        id: "AUD-17",
+        owner: "Shady Hany",
+        domain_en: "Incident Response & Business Continuity",
+        domain_ar: "الاستجابة للحوادث واستمرارية الأعمال",
+        tldr_en: "24/7 Global SOC SIEM log ingestion and sub-15-minute critical alert triage",
+        tldr_ar: "مركز عمليات أمنية (SOC) يعمل 24/7 مع جمع السجلات في SIEM وفرز التنبيهات خلال 15 دقيقة",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.8.15 & A.8.16", name: "Logging & Monitoring Activities", url: "https://www.iso.org/standard/27001" },
+          { code: "SWIFT CSCF 6.4", name: "Logging and Monitoring (Mandatory)", url: "https://www.swift.com/myswift/customer-security-programme-csp" },
+          { code: "NIST CSF 2.0 DE.CM-01", name: "Networks and network services are monitored to find potentially adverse events", url: "https://www.nist.gov/cyberframework" }
+        ],
+        question_en: "Are security logs from all SWIFT interfaces, core banking databases, IAM providers, and perimeter firewalls streamed in real time into HSBC's 24/7 SOC SIEM with tamper-evident storage?",
+        question_ar: "هل يتم إرسال السجلات الأمنية من جميع واجهات SWIFT وقواعد البيانات المصرفية ومزودي الهوية وجدران الحماية لحظياً إلى نظام SIEM في مركز العمليات الأمنية 24/7 مع تخزين محمي من التعديل؟",
+        actions_en: [
+          "Check SIEM log source heartbeat alerts to ensure no silent log-forwarding dropouts from regional subsidiaries.",
+          "Review SOC Mean-Time-to-Detect (MTTD) and Mean-Time-to-Acknowledge (MTTA) metrics for Severity-1 alerts.",
+          "Onboard any missing cloud audit trails and enable automated SOAR host containment for confirmed ransomware indicators."
+        ],
+        actions_ar: [
+          "التحقق من تنبيهات مصادر السجلات في SIEM لضمان عدم انقطاع إرسال السجلات من الفروع الإقليمية.",
+          "مراجعة مؤشرات متوسط وقت الاكتشاف (MTTD) والاستجابة الأولية للتنبيهات الحرجة.",
+          "ربط سجلات التدقيق السحابية المفقودة وتفعيل العزل الآلي للأجهزة عبر SOAR عند رصد مؤشرات الفدية."
+        ],
+        risk: "High",
+        urgency: "Immediate (24-72 Hours)",
+        stakeholder_en: "Global Cyber Defense Center (SOC)",
+        stakeholder_ar: "مركز الدفاع السيبراني العالمي (SOC)",
+        justification_en: "Delayed log collection or unmonitored regional branches allow attackers to dwell inside the network for weeks while preparing fraudulent payment batches.",
+        justification_ar: "يسمح تأخر جمع السجلات أو غياب المراقبة عن بعض الفروع الإقليمية للمهاجمين بالبقاء داخل الشبكة لأسابيع وتجهيز دفعات تحويل احتيالية.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.8.15 and A.8.16 require recording, protecting, and continuously monitoring logs for anomalous behavior. SWIFT CSCF 6.4 mandates logging and monitoring of all SWIFT activity.",
+        clause_detail_ar: "يتطلب ISO/IEC 27001:2022 A.8.15 وA.8.16 تسجيل وحماية ومراقبة السجلات باستمرار لرصد السلوكيات الشاذة، ويفرض SWIFT CSCF 6.4 تسجيل ومراقبة جميع أنشطة SWIFT."
+      },
+      {
+        id: "AUD-18",
+        owner: "Shady Hany",
+        domain_en: "Incident Response & Business Continuity",
+        domain_ar: "الاستجابة للحوادث واستمرارية الأعمال",
+        tldr_en: "Authenticated NTP/PTP clock synchronization across ledger, SIEM, and SWIFT",
+        tldr_ar: "مزامنة الوقت الموثقة عبر NTP/PTP بين السجلات المصرفية ونظام SIEM وخوادم SWIFT",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.8.17", name: "Clock Synchronisation", url: "https://www.iso.org/standard/27001" },
+          { code: "PCI DSS v4.0 Req 10.6", name: "Time-Synchronization Mechanisms Support Consistent Time Settings", url: "https://www.pcisecuritystandards.org/" }
+        ],
+        question_en: "Are all core banking servers, payment gateways, domain controllers, and security appliances synchronized via authenticated NTP/PTP to authoritative UTC time sources?",
+        question_ar: "هل تتم مزامنة جميع خوادم الخدمات المصرفية وبوابات الدفع ووحدات تحكم النطاق وأجهزة الأمان عبر بروتوكول NTP/PTP الموثق مع مصادر توقيت UTC معتمدة؟",
+        actions_en: [
+          "Sample NTP offset status across payment switches, SIEM collectors, and regional branch firewalls.",
+          "Verify external untrusted NTP traffic is blocked and only internal authenticated NTP relays are permitted.",
+          "Reconfigure any drifted systems to use cryptographic NTP authentication and standardized UTC timestamps."
+        ],
+        actions_ar: [
+          "فحص عينات انحراف التوقيت عبر مفاتيح الدفع ومجمعات SIEM وجدران حماية الفروع الإقليمية.",
+          "التأكد من حظر حركة NTP الخارجية غير الموثوقة والسماح فقط بخوادم المزامنة الداخلية الموثقة.",
+          "إعادة ضبط أي أجهزة تعاني من انحراف زمني لاستخدام مصادقة NTP المشفرة وتوقيت UTC الموحد."
+        ],
+        risk: "Medium",
+        urgency: "High (1-2 Weeks)",
+        stakeholder_en: "Core Infrastructure & SOC Engineering",
+        stakeholder_ar: "البنية التحتية الأساسية وهندسة SOC",
+        justification_en: "Inconsistent timestamps across global time zones break SIEM event correlation, invalidate forensic timelines, and can cause Kerberos/TLS failures.",
+        justification_ar: "يؤدي اختلاف الطوابع الزمنية عبر المناطق الزمنية إلى إفساد ربط الأحداث في SIEM وإبطال التسلسل الزمني الجنائي وتعطيل مصادقة Kerberos وTLS.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.8.17 mandates synchronizing clocks of information processing systems to approved time sources. PCI DSS v4.0 Req 10.6 requires consistent, protected time synchronization across CDE systems.",
+        clause_detail_ar: "يلزم ISO/IEC 27001:2022 A.8.17 بمزامنة ساعات أنظمة معالجة المعلومات مع مصادر وقت معتمدة، ويتطلب PCI DSS v4.0 10.6 مزامنة زمنية متسقة ومحمية عبر جميع أنظمة CDE."
+      },
+      {
+        id: "AUD-19",
+        owner: "Shady Hany",
+        domain_en: "Incident Response & Business Continuity",
+        domain_ar: "الاستجابة للحوادث واستمرارية الأعمال",
+        tldr_en: "Tested cyber incident playbooks & regulator / SWIFT breach reporting SLAs",
+        tldr_ar: "خطط استجابة للحوادث السيبرانية مختبرة وإجراءات إبلاغ الجهات الرقابية وSWIFT",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.5.24 & A.5.26", name: "Incident Management Planning & Response", url: "https://www.iso.org/standard/27001" },
+          { code: "SWIFT CSCF 7.1", name: "Cyber Incident Response Planning (Mandatory)", url: "https://www.swift.com/myswift/customer-security-programme-csp" },
+          { code: "NIST CSF 2.0 RS.MA-01", name: "Incident response plan is executed in coordination with relevant third parties", url: "https://www.nist.gov/cyberframework" }
+        ],
+        question_en: "Does HSBC maintain scenario-specific incident playbooks (ransomware, SWIFT compromise, DDoS, insider fraud) tested via tabletop drills, including regulatory notification workflows (SWIFT, central banks, GDPR 72-hr)?",
+        question_ar: "هل يمتلك البنك خطط استجابة مخصصة لكل سيناريو (برامج الفدية، اختراق SWIFT، هجمات DDoS، الاحتيال الداخلي) مختبرة عبر تمارين محاكاة، وتشمل مسارات الإخطار الرقابي (SWIFT، البنوك المركزية، GDPR خلال 72 ساعة)؟",
+        actions_en: [
+          "Inspect after-action reports from the most recent executive cyber tabletop exercise.",
+          "Verify pre-approved out-of-band communication channels in case corporate email/chat is compromised.",
+          "Update regional regulatory contact lists to ensure timely SWIFT and data protection authority reporting."
+        ],
+        actions_ar: [
+          "فحص تقارير ما بعد التنفيذ لأحدث تمرين محاكاة تنفيذي للحوادث السيبرانية.",
+          "التحقق من وجود قنوات اتصال بديلة خارج النطاق في حال تعطل البريد الإلكتروني أو أنظمة التواصل المؤسسية.",
+          "تحديث قوائم الاتصال بالجهات الرقابية الإقليمية لضمان الالتزام بمهل الإبلاغ لـ SWIFT وهيئات حماية البيانات."
+        ],
+        risk: "High",
+        urgency: "High (1-2 Weeks)",
+        stakeholder_en: "CSIRT Leadership, Legal & Regulatory Compliance",
+        stakeholder_ar: "قيادة فريق الاستجابة للحوادث والشؤون القانونية والامتثال",
+        justification_en: "During a live banking cyber crisis, unclear authority over isolating payment rails or notifying central banks causes costly delays and regulatory fines.",
+        justification_ar: "أثناء الأزمات السيبرانية المصرفية، يؤدي الغموض حول صلاحية عزل قنوات الدفع أو إخطار البنوك المركزية إلى تأخيرات مكلفة وغرامات تنظيمية.",
+        clause_detail_en: "SWIFT CSCF 7.1 requires a documented, tested cyber incident response plan covering SWIFT scenarios and timely notification to SWIFT and counterparties. ISO/IEC 27001:2022 A.5.24 & A.5.26 govern incident preparation and response.",
+        clause_detail_ar: "يتطلب SWIFT CSCF 7.1 خطة استجابة موثقة ومختبرة تغطي سيناريوهات SWIFT والإخطار الفوري لـ SWIFT والأطراف المقابلة، وينظم ISO/IEC 27001:2022 A.5.24 وA.5.26 الاستعداد والاستجابة للحوادث."
+      },
+      {
+        id: "AUD-20",
+        owner: "Shady Hany",
+        domain_en: "Incident Response & Business Continuity",
+        domain_ar: "الاستجابة للحوادث واستمرارية الأعمال",
+        tldr_en: "Immutable air-gapped backups with Object Lock for core account ledgers and AD",
+        tldr_ar: "نسخ احتياطية غير قابلة للتعديل ومعزولة للسجلات المصرفية الأساسية وActive Directory",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.8.13", name: "Information Backup", url: "https://www.iso.org/standard/27001" },
+          { code: "NIST CSF 2.0 PR.DS-11 & RC.RP-01", name: "Backups Created, Protected, and Recovery Executed", url: "https://www.nist.gov/cyberframework" }
+        ],
+        question_en: "Are core customer account ledgers, Active Directory databases, and payment configurations backed up to immutable (WORM / Object Lock) air-gapped vaults inaccessible even to Domain Admins?",
+        question_ar: "هل يتم نسخ دفاتر حسابات العملاء الأساسية وقواعد بيانات Active Directory وإعدادات الدفع احتياطياً إلى خزائن معزولة وغير قابلة للتعديل (WORM / Object Lock) لا يمكن لمسؤولي النطاق حذفها؟",
+        actions_en: [
+          "Verify hardware-enforced Object Lock / retention lock settings on backup storage appliances.",
+          "Confirm backup management consoles use separate authentication isolated from corporate Active Directory.",
+          "Run quarterly clean-room restore verification drills to validate backup integrity."
+        ],
+        actions_ar: [
+          "التحقق من تفعيل قفل الاحتفاظ غير القابل للتعديل (Object Lock) على أجهزة تخزين النسخ الاحتياطي.",
+          "التأكد من أن لوحات إدارة النسخ الاحتياطي تستخدم مصادقة منفصلة ومعزولة عن Active Directory الرئيسي للبنك.",
+          "تنفيذ تدريبات استعادة ربع سنوية في بيئة نظيفة للتحقق من سلامة النسخ الاحتياطية."
+        ],
+        risk: "High",
+        urgency: "Immediate (24-72 Hours)",
+        stakeholder_en: "Enterprise Storage, Backup & Resilience Team",
+        stakeholder_ar: "فريق التخزين المؤسسي والنسخ الاحتياطي والمرونة",
+        justification_en: "Modern ransomware groups systematically target online backup repositories first; immutable air-gapped backups ensure HSBC can restore customer balances.",
+        justification_ar: "تستهدف عصابات الفدية الحديثة مستودعات النسخ الاحتياطي المتصلة أولاً؛ وتعد النسخ المعزولة غير القابلة للتعديل الضمان الأساسي لإعادة بناء أرصدة العملاء.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.8.13 mandates maintaining and regularly testing backup copies of information, software, and systems in accordance with agreed backup policies.",
+        clause_detail_ar: "يلزم ISO/IEC 27001:2022 A.8.13 بالاحتفاظ بنسخ احتياطية للمعلومات والبرمجيات والأنظمة واختبارها بانتظام وفق سياسات النسخ الاحتياطي المعتمدة."
+      },
+      {
+        id: "AUD-21",
+        owner: "Shady Hany",
+        domain_en: "Incident Response & Business Continuity",
+        domain_ar: "الاستجابة للحوادث واستمرارية الأعمال",
+        tldr_en: "Semi-annual ICT Business Continuity failover drills validating Tier-0 RPO/RTO",
+        tldr_ar: "تدريبات تحويل مسار استمرارية الأعمال نصف سنوية للتحقق من أهداف RPO/RTO",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.5.29 & A.5.30", name: "Information Security During Disruption & ICT Readiness for Business Continuity", url: "https://www.iso.org/standard/27001" },
+          { code: "NIST CSF 2.0 RC.RP-03", name: "Integrity of backups and other restoration assets is verified", url: "https://www.nist.gov/cyberframework" }
+        ],
+        question_en: "Does HSBC execute live multi-region data-center failover drills at least semi-annually to prove Tier-0 payment systems meet RPO <= 15 minutes and RTO <= 2 hours without weakening security?",
+        question_ar: "هل ينفذ البنك تدريبات تحويل مسار حية بين مراكز البيانات مرتين سنوياً على الأقل لإثبات التزام أنظمة الدفع بأهداف RPO <= 15 دقيقة وRTO <= ساعتين دون إضعاف الضوابط الأمنية؟",
+        actions_en: [
+          "Review last semi-annual Disaster Recovery (DR) test logs and measured failover times against SLA targets.",
+          "Verify that DR secondary sites enforce identical WAF, IDS/IPS, and PAM controls as primary data centers.",
+          "Configure automated database replication lag alerts whenever RPO drift exceeds 5 minutes."
+        ],
+        actions_ar: [
+          "مراجعة سجلات آخر اختبار للتعافي من الكوارث وأوقات التحويل الفعلية مقارنة بالأهداف المحددة.",
+          "التحقق من تطبيق نفس ضوابط WAF وIDS/IPS وPAM في مواقع التعافي من الكوارث كما في المراكز الرئيسية.",
+          "ضبط تنبيهات آلية عند تأخر نسخ قواعد البيانات المتماثل لأكثر من 5 دقائق."
+        ],
+        risk: "High",
+        urgency: "Medium (1-3 Months)",
+        stakeholder_en: "Operational Resilience & Disaster Recovery Team",
+        stakeholder_ar: "فريق المرونة التشغيلية والتعافي من الكوارث",
+        justification_en: "As a Global Systemically Important Bank, prolonged payment clearing downtime threatens market liquidity and triggers strict regulatory action.",
+        justification_ar: "بصفته بنكاً ذا أهمية نظامية عالمية، فإن أي توقف مطول لأنظمة المقاصة والدفع يهدد سيولة الأسواق ويستدعي إجراءات رقابية صارمة.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.5.30 requires planning, implementing, maintaining, and testing ICT continuity capabilities based on business continuity objectives.",
+        clause_detail_ar: "يتطلب ISO/IEC 27001:2022 A.5.30 تخطيط وتنفيذ وصيانة واختبار قدرات استمرارية التقنية بناءً على أهداف استمرارية الأعمال."
+      },
+      {
+        id: "AUD-22",
+        owner: "Shady Hany",
+        domain_en: "Incident Response & Business Continuity",
+        domain_ar: "الاستجابة للحوادث واستمرارية الأعمال",
+        tldr_en: "Forensic chain-of-custody SOPs and volatile memory capture tools",
+        tldr_ar: "إجراءات سلسلة الحيازة الجنائية وأدوات التقاط الذاكرة المتطايرة",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.5.28", name: "Collection of Evidence", url: "https://www.iso.org/standard/27001" },
+          { code: "NIST CSF 2.0 RS.AN-08", name: "Incident's estimated impact and scope are validated", url: "https://www.nist.gov/cyberframework" }
+        ],
+        question_en: "Does HSBC's CSIRT have pre-staged forensic acquisition tools (for RAM dumps, cloud snapshots, and SHA-256 hashing) and documented chain-of-custody forms admissible in financial fraud cases?",
+        question_ar: "هل يمتلك فريق الاستجابة للحوادث أدوات استحواذ جنائي جاهزة (لالتقاط الذاكرة العشوائية ولقطات السحابة وتوليد بصمات SHA-256) ونماذج سلسلة حيازة موثقة مقبولة قانونياً؟",
+        actions_en: [
+          "Inspect chain-of-custody templates and cryptographic hashing workflows for disk and memory images.",
+          "Confirm SOC analysts are trained not to reboot compromised hosts before volatile RAM capture.",
+          "Deploy automated EDR forensic triage scripts across regional Windows and Linux server fleets."
+        ],
+        actions_ar: [
+          "فحص نماذج سلسلة الحيازة وإجراءات التشفير وبصمات التحقق لصور الأقراص والذاكرة.",
+          "التأكد من تدريب محللي SOC على عدم إعادة تشغيل الخوادم المخترقة قبل التقاط الذاكرة المتطايرة.",
+          "نشر نصوص الفرز الجنائي الآلي عبر وكلاء EDR في جميع الخوادم الإقليمية."
+        ],
+        risk: "Low",
+        urgency: "Low (3-6 Months)",
+        stakeholder_en: "Digital Forensics & Fraud Investigations",
+        stakeholder_ar: "التحقيقات الجنائية الرقمية ومكافحة الاحتيال",
+        justification_en: "Improper evidence handling during a fraud or insider incident can make digital artifacts inadmissible in court or regulatory hearings.",
+        justification_ar: "قد يؤدي التعامل غير السليم مع الأدلة الرقمية أثناء حوادث الاحتيال أو الاختراق الداخلي إلى عدم قبولها أمام المحاكم أو الجهات الرقابية.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.5.28 requires establishing and implementing procedures for the identification, collection, acquisition, and preservation of evidence related to security events.",
+        clause_detail_ar: "يتطلب ISO/IEC 27001:2022 A.5.28 وضع وتنفيذ إجراءات لتحديد وجمع واقتناء وحفظ الأدلة المتعلقة بأحداث أمن المعلومات."
+      },
+      {
+        id: "AUD-23",
+        owner: "Seif Osama",
+        domain_en: "Data Protection & Encryption",
+        domain_ar: "حماية البيانات والتشفير",
+        tldr_en: "FIPS 140-3 Level 3 Hardware Security Modules (HSMs) for master keys and PINs",
+        tldr_ar: "وحدات أمان الأجهزة (HSM) المعتمدة وفق FIPS 140-3 المستوى الثالث لإدارة المفاتيح وأرقام PIN",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.8.24", name: "Use of Cryptography", url: "https://www.iso.org/standard/27001" },
+          { code: "PCI DSS v4.0 Req 3.6 & 3.7", name: "Cryptographic Keys Secured & Key Management Lifecycle Implemented", url: "https://www.pcisecuritystandards.org/" },
+          { code: "NIST CSF 2.0 PR.DS-01", name: "Confidentiality, integrity, and availability of data-at-rest are protected", url: "https://www.nist.gov/cyberframework" }
+        ],
+        question_en: "Are all root cryptographic keys, card PIN verification keys, and SWIFT signing keys generated, stored, and rotated inside FIPS 140-3 Level 3 Hardware Security Modules (HSMs) under dual custody?",
+        question_ar: "هل يتم توليد وتخزين وتدوير جميع مفاتيح التشفير الجذرية ومفاتيح التحقق من أرقام PIN ومفاتيح توقيع SWIFT داخل وحدات أمان أجهزة (HSM) معتمدة وفق FIPS 140-3 المستوى الثالث وبحراسة مزدوجة؟",
+        actions_en: [
+          "Verify FIPS 140-2/140-3 Level 3 validation certificates for all payment and cloud KMS HSMs.",
+          "Inspect key-ceremony logs to confirm split-knowledge / M-of-N smartcard quorum enforcement.",
+          "Remove any software-exported private keys on application servers and migrate to PKCS#11 HSM calls."
+        ],
+        actions_ar: [
+          "التحقق من شهادات اعتماد FIPS 140-3 المستوى الثالث لجميع وحدات HSM الخاصة بالمدفوعات وإدارة المفاتيح السحابية.",
+          "فحص سجلات مراسم المفاتيح للتأكد من تطبيق مبدأ المعرفة المقسمة ونصاب البطاقات الذكية (M-of-N).",
+          "إزالة أي مفاتيح خاصة مخزنة برمجياً على خوادم التطبيقات وترحيلها إلى استدعاءات HSM."
+        ],
+        risk: "High",
+        urgency: "High (1-2 Weeks)",
+        stakeholder_en: "Enterprise Cryptography & Payment Security",
+        stakeholder_ar: "التشفير المؤسسي وأمن المدفوعات",
+        justification_en: "If root encryption or PIN keys are extracted from server memory, attackers can forge card authorizations and decrypt customer databases.",
+        justification_ar: "إذا تم استخراج مفاتيح التشفير الجذرية أو مفاتيح PIN من ذاكرة الخوادم، يمكن للمهاجمين تزوير تفويضات البطاقات وفك تشفير قواعد بيانات العملاء.",
+        clause_detail_en: "PCI DSS v4.0 Requirements 3.6 and 3.7 mandate split-knowledge/dual-control key management, secure key storage in tamper-resistant hardware, and documented cryptoperiod rotation.",
+        clause_detail_ar: "تفرض متطلبات PCI DSS v4.0 3.6 و3.7 إدارة المفاتيح بالمعرفة المقسمة والتحكم المزدوج وتخزينها في أجهزة مقاومة للتلاعب وتدويرها دورياً."
+      },
+      {
+        id: "AUD-24",
+        owner: "Seif Osama",
+        domain_en: "Data Protection & Encryption",
+        domain_ar: "حماية البيانات والتشفير",
+        tldr_en: "Vaulted PAN tokenization and AES-256 encryption at rest for customer data",
+        tldr_ar: "ترميز أرقام البطاقات (Tokenization) وتشفير AES-256 للبيانات المخزنة للعملاء",
+        standards: [
+          { code: "PCI DSS v4.0 Req 3.5", name: "Primary Account Number (PAN) Secured Wherever It Is Stored", url: "https://www.pcisecuritystandards.org/" },
+          { code: "ISO/IEC 27001:2022 A.8.24", name: "Use of Cryptography", url: "https://www.iso.org/standard/27001" }
+        ],
+        question_en: "Are credit/debit Primary Account Numbers (PANs) replaced with tokens outside the CDE vault, and are all customer databases encrypted at rest using AES-256?",
+        question_ar: "هل يتم استبدال أرقام الحسابات الأساسية للبطاقات (PAN) برموز بديلة (Tokens) خارج خزينة CDE، وهل جميع قواعد بيانات العملاء مشفرة أثناء التخزين باستخدام AES-256؟",
+        actions_en: [
+          "Run automated sensitive-data discovery scans across data lakes, log archives, and cloud storage to ensure zero cleartext PANs or CVV2 values.",
+          "Verify Transparent Data Encryption (TDE) is active on all core banking relational databases.",
+          "Purge any cached CVV2/track data immediately and mask PAN displays to first-6/last-4 digits."
+        ],
+        actions_ar: [
+          "تشغيل فحوصات اكتشاف البيانات الحساسة الآلية عبر مستودعات البيانات وأرشيف السجلات للتأكد من عدم وجود أرقام PAN أو رموز CVV2 نصية.",
+          "التحقق من تفعيل التشفير الشفاف للبيانات (TDE) على جميع قواعد البيانات المصرفية الأساسية.",
+          "حذف أي بيانات CVV2 مخزنة مؤقتاً فوراً وإخفاء أرقام البطاقات عند العرض باستثناء أول 6 وآخر 4 أرقام."
+        ],
+        risk: "High",
+        urgency: "Immediate (24-72 Hours)",
+        stakeholder_en: "Data Engineering & Card Systems Security",
+        stakeholder_ar: "هندسة البيانات وأمن أنظمة البطاقات",
+        justification_en: "Storing unencrypted PANs or prohibited authentication data (CVV2) outside a tokenized vault exposes HSBC to heavy card-brand fines and customer fraud.",
+        justification_ar: "يعرض تخزين أرقام البطاقات غير المشفرة أو رموز التحقق CVV2 خارج الخزينة المرمزة البنك لغرامات ضخمة من شبكات البطاقات واحتيال واسع النطاق.",
+        clause_detail_en: "PCI DSS v4.0 Requirement 3.5 mandates rendering PAN unreadable anywhere it is stored using strong cryptography, truncation, index tokens, or one-way hashes.",
+        clause_detail_ar: "ينص متطلب PCI DSS v4.0 3.5 على جعل رقم الحساب الأساسي للبطاقة (PAN) غير قابل للقراءة أينما تم تخزينه باستخدام التشفير القوي أو الترميز."
+      },
+      {
+        id: "AUD-25",
+        owner: "Seif Osama",
+        domain_en: "Data Protection & Encryption",
+        domain_ar: "حماية البيانات والتشفير",
+        tldr_en: "TLS 1.3 enforcement and deprecation of TLS 1.0/1.1 and weak ciphers",
+        tldr_ar: "فرض بروتوكول TLS 1.3 وإلغاء إصدارات TLS 1.0/1.1 وخوارزميات التشفير الضعيفة",
+        standards: [
+          { code: "PCI DSS v4.0 Req 4.2.1", name: "Strong Cryptography Used During Transmission Over Open/Public Networks", url: "https://www.pcisecuritystandards.org/" },
+          { code: "SWIFT CSCF 2.1 & 2.5A", name: "Internal & External Data Flow Security", url: "https://www.swift.com/myswift/customer-security-programme-csp" },
+          { code: "NIST CSF 2.0 PR.DS-02", name: "Confidentiality, integrity, and availability of data-in-transit are protected", url: "https://www.nist.gov/cyberframework" }
+        ],
+        question_en: "Do all external banking portals, mobile apps (with certificate pinning), and internal SWIFT back-office links enforce TLS 1.2/1.3 with AEAD ciphers and zero support for TLS 1.0/1.1 or RC4/3DES?",
+        question_ar: "هل تفرض جميع البوابات المصرفية الخارجية وتطبيقات الهاتف (مع تثبيت الشهادات) وروابط المكاتب الخلفية لـ SWIFT بروتوكول TLS 1.2/1.3 مع خوارزميات AEAD القوية وإلغاء الدعم تماماً لـ TLS 1.0/1.1؟",
+        actions_en: [
+          "Run external TLS configuration scans across all HSBC global domains and API endpoints.",
+          "Verify internal SWIFT back-office file transfer links use IPsec or TLS 1.3 rather than cleartext FTP/MQ.",
+          "Disable TLS 1.0/1.1 and weak CBC ciphers on legacy load balancers and enforce HSTS."
+        ],
+        actions_ar: [
+          "إجراء فحوصات تكوين TLS الخارجية عبر جميع النطاقات الإقليمية للبنك ونقاط نهاية API.",
+          "التحقق من أن روابط نقل الملفات الداخلية لـ SWIFT تستخدم IPsec أو TLS 1.3 بدلاً من البروتوكولات غير المشفرة.",
+          "تعطيل TLS 1.0/1.1 وخوارزميات CBC الضعيفة على موازنات الأحمال القديمة وتفعيل HSTS."
+        ],
+        risk: "High",
+        urgency: "High (1-2 Weeks)",
+        stakeholder_en: "Network Security & Digital Banking Engineering",
+        stakeholder_ar: "أمن الشبكات وهندسة الخدمات المصرفية الرقمية",
+        justification_en: "Legacy TLS versions and weak ciphers enable downgrade and man-in-the-middle decryption attacks against customer sessions and payment traffic.",
+        justification_ar: "تتيح إصدارات TLS القديمة وخوارزميات التشفير الضعيفة هجمات الرجوع للإصدارات الأقدم وفك تشفير جلسات العملاء وبيانات الدفع أثناء النقل.",
+        clause_detail_en: "PCI DSS v4.0 Requirement 4.2.1 requires strong cryptography and security protocols whenever transmitting account data over public networks, prohibiting SSL and early TLS.",
+        clause_detail_ar: "يتطلب PCI DSS v4.0 4.2.1 استخدام تشفير قوي وبروتوكولات آمنة عند نقل بيانات الحسابات عبر الشبكات العامة ويحظر SSL وإصدارات TLS المبكرة."
+      },
+      {
+        id: "AUD-26",
+        owner: "Seif Osama",
+        domain_en: "Data Protection & Encryption",
+        domain_ar: "حماية البيانات والتشفير",
+        tldr_en: "Enterprise Data Loss Prevention (DLP) blocking bulk PII and IBAN exfiltration",
+        tldr_ar: "منع فقدان البيانات المؤسسي (DLP) لحظر تسريب بيانات الهوية وأرقام IBAN بالجملة",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.8.12 & A.5.12", name: "Data Leakage Prevention & Classification of Information", url: "https://www.iso.org/standard/27001" },
+          { code: "NIST CSF 2.0 PR.DS-01 & PR.DS-02", name: "Data-at-Rest & Data-in-Transit Confidentiality Protection", url: "https://www.nist.gov/cyberframework" }
+        ],
+        question_en: "Are endpoint, email, and cloud DLP rules set to blocking mode to prevent unauthorized export of customer PII, IBAN lists, and private banking records to personal email, USB drives, or public AI tools?",
+        question_ar: "هل تم ضبط قواعد منع فقدان البيانات (DLP) على الأجهزة والبريد والسحابة في وضع الحظر لمنع التصدير غير المصرح به لبيانات العملاء وأرقام IBAN وسجلات الخدمات الخاصة إلى البريد الشخصي أو USB أو أدوات الذكاء الاصطناعي العامة؟",
+        actions_en: [
+          "Test DLP blocking policies using synthetic IBAN, SWIFT BIC, and national ID patterns across email, USB, and web uploads.",
+          "Verify sensitivity labels are enforced on Confidential and Highly Restricted banking documents.",
+          "Switch high-confidence PII/IBAN exfiltration rules from 'Audit-Only' to active 'Block & Alert SOC'."
+        ],
+        actions_ar: [
+          "اختبار سياسات الحظر في DLP باستخدام أنماط تجريبية لأرقام IBAN ورموز SWIFT والهويات الوطنية عبر البريد وUSB والمتصفح.",
+          "التحقق من تطبيق ملصقات السرية على المستندات المصرفية السرية والمقيدة للغاية.",
+          "تحويل قواعد تسريب البيانات الحساسة عالية الثقة من وضع التدقيق فقط إلى وضع الحظر الفوري وتنبيه SOC."
+        ],
+        risk: "Medium",
+        urgency: "Medium (1-3 Months)",
+        stakeholder_en: "Data Governance & Insider Threat Team",
+        stakeholder_ar: "حوكمة البيانات وفريق مكافحة التهديدات الداخلية",
+        justification_en: "High-net-worth portfolios and retail customer PII are prime targets for insider data theft and social-engineering syndicates.",
+        justification_ar: "تعد محافظ عملاء إدارة الثروات وبيانات العملاء الشخصية أهدافاً رئيسية لسرقة البيانات الداخلية وعصابات الهندسة الاجتماعية.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.8.12 requires applying data leakage prevention measures to systems, networks, and devices handling sensitive data, supported by A.5.12 classification and NIST CSF 2.0 PR.DS-01/02 confidentiality safeguards.",
+        clause_detail_ar: "يتطلب ISO/IEC 27001:2022 A.8.12 تطبيق تدابير منع تسرب البيانات على الأنظمة والشبكات والأجهزة التي تعالج معلومات حساسة، مدعوماً بتصنيف المعلومات A.5.12 وضوابط سرية البيانات في NIST CSF 2.0 PR.DS-01/02."
+      },
+      {
+        id: "AUD-27",
+        owner: "Seif Osama",
+        domain_en: "Data Protection & Encryption",
+        domain_ar: "حماية البيانات والتشفير",
+        tldr_en: "Strict separation of Prod/UAT environments and masking of cloned test data",
+        tldr_ar: "فصل صارم بين بيئات الإنتاج والاختبار وإخفاء بيانات العملاء المستنسخة",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.8.31 & A.8.11", name: "Separation of Dev/Test/Prod Environments & Data Masking", url: "https://www.iso.org/standard/27001" },
+          { code: "PCI DSS v4.0 Req 6.5.3", name: "Pre-Production Environments Separated from Production", url: "https://www.pcisecuritystandards.org/" }
+        ],
+        question_en: "Are development and UAT/staging environments strictly separated from production banking networks, and is all production database data irreversibly masked or replaced with synthetic records before non-production refresh?",
+        question_ar: "هل بيئات التطوير والاختبار مفصولة تماماً عن شبكات الإنتاج المصرفية، وهل يتم إخفاء جميع بيانات الإنتاج أو استبدالها بسجلات اصطناعية بشكل لا رجعة فيه قبل نقلها لبيئات الاختبار؟",
+        actions_en: [
+          "Inspect UAT/QA database refresh pipelines to confirm automated PII/PAN masking runs prior to developer access.",
+          "Verify developers cannot push code directly to production without CI/CD approval gates.",
+          "Purge any unmasked production snapshots from lower test environments and enforce synthetic test data."
+        ],
+        actions_ar: [
+          "فحص مسارات تحديث قواعد بيانات الاختبار للتأكد من تشغيل الإخفاء الآلي لبيانات الهوية والبطاقات قبل وصول المطورين.",
+          "التحقق من عدم قدرة المطورين على دفع الكود مباشرة إلى بيئة الإنتاج دون بوابات اعتماد CI/CD.",
+          "حذف أي نسخ إنتاجية غير مقنعة من بيئات الاختبار وفرض توليد بيانات اختبار اصطناعية."
+        ],
+        risk: "Medium",
+        urgency: "Medium (1-3 Months)",
+        stakeholder_en: "Software Engineering & Database Administration",
+        stakeholder_ar: "هندسة البرمجيات وإدارة قواعد البيانات",
+        justification_en: "Non-production UAT servers usually have weaker monitoring and broader developer access; copying live customer databases into UAT creates a major breach exposure.",
+        justification_ar: "عادة ما تخضع خوادم الاختبار لمراقبة أضعف ووصول أوسع للمطورين؛ لذا فإن نسخ قواعد بيانات العملاء الحية إليها يخلق ثغرة تسريب كبرى.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.8.31 requires separating development, testing, and production environments, while A.8.11 governs data masking to protect sensitive personal information.",
+        clause_detail_ar: "يتطلب ISO/IEC 27001:2022 A.8.31 فصل بيئات التطوير والاختبار والإنتاج، بينما ينظم A.8.11 إخفاء البيانات لحماية المعلومات الشخصية الحساسة."
+      },
+      {
+        id: "AUD-28",
+        owner: "Seif Osama",
+        domain_en: "Vendor & Supply Chain Risk",
+        domain_ar: "مخاطر الموردين وسلسلة التوريد",
+        tldr_en: "Annual SOC 2 Type II / ISO 27001 reviews for Tier-1 critical banking vendors",
+        tldr_ar: "مراجعات سنوية لتقارير SOC 2 Type II وشهادات ISO 27001 للموردين الحرجين",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.5.19 & A.5.22", name: "Information Security in Supplier Relationships & Supplier Monitoring", url: "https://www.iso.org/standard/27001" },
+          { code: "NIST CSF 2.0 GV.SC-01 & GV.SC-06", name: "Cybersecurity Supply Chain Risk Management Program & Due Diligence", url: "https://www.nist.gov/cyberframework" }
+        ],
+        question_en: "Does HSBC conduct pre-onboarding security due diligence and annual independent assurance reviews (SOC 2 Type II, ISO/IEC 27001:2022, PCI AoC) for all Tier-1 vendors handling customer or payment data?",
+        question_ar: "هل يجري البنك فحصاً أمنياً مسبقاً ومراجعات ضمان مستقلة سنوية (SOC 2 Type II أو ISO 27001 أو PCI AoC) لجميع الموردين الحرجين من الفئة الأولى الذين يعالجون بيانات العملاء أو المدفوعات؟",
+        actions_en: [
+          "Audit the Tier-1 vendor register to identify any critical suppliers with expired (> 12 months) SOC 2 or PCI attestations.",
+          "Check bridge letters and remediation tracking for qualified findings in vendor audit reports.",
+          "Suspend onboarding of new data integrations for vendors lacking current independent security attestations."
+        ],
+        actions_ar: [
+          "تدقيق سجل الموردين من الفئة الأولى لتحديد أي موردين حرجين يعملون بشهادات SOC 2 أو PCI منتهية الصلاحية (أكثر من 12 شهراً).",
+          "التحقق من خطابات التغطية ومتابعة معالجة الملاحظات الواردة في تقارير تدقيق الموردين.",
+          "تعليق ربط أي تكاملات بيانات جديدة للموردين الذين يفتقرون إلى شهادات أمنية مستقلة سارية."
+        ],
+        risk: "High",
+        urgency: "High (1-2 Weeks)",
+        stakeholder_en: "Third-Party Risk Management (TPRM) & Procurement",
+        stakeholder_ar: "إدارة مخاطر الأطراف الثالثة والمشتريات",
+        justification_en: "Banks increasingly suffer indirect breaches through compromised SaaS processors, KYC providers, and managed service partners.",
+        justification_ar: "تتعرض المؤسسات المالية بشكل متزايد لاختراقات غير مباشرة عبر مزودي البرمجيات السحابية وشركاء التحقق من الهوية والخدمات المدارة.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.5.19 and A.5.22 require processes to manage supplier security risks and regularly monitor, review, and audit supplier service delivery.",
+        clause_detail_ar: "يتطلب ISO/IEC 27001:2022 A.5.19 وA.5.22 وجود عمليات لإدارة مخاطر أمن الموردين ومراقبة ومراجعة وتدقيق خدماتهم بانتظام."
+      },
+      {
+        id: "AUD-29",
+        owner: "Seif Osama",
+        domain_en: "Vendor & Supply Chain Risk",
+        domain_ar: "مخاطر الموردين وسلسلة التوريد",
+        tldr_en: "SWIFT CSCF attestation and link encryption for outsourced SWIFT service bureaus",
+        tldr_ar: "شهادات امتثال SWIFT CSCF وأمن الربط لمكاتب خدمة SWIFT الخارجية",
+        standards: [
+          { code: "SWIFT CSCF 2.8", name: "Outsourced Critical Activity Protection (Mandatory)", url: "https://www.swift.com/myswift/customer-security-programme-csp" },
+          { code: "ISO/IEC 27001:2022 A.5.21", name: "Managing Information Security in the ICT Supply Chain", url: "https://www.iso.org/standard/27001" }
+        ],
+        question_en: "For any regional HSBC entity using a SWIFT Service Bureau or outsourced connectivity provider, has the bank verified the provider's independent SWIFT CSCF assessment and dedicated link encryption?",
+        question_ar: "بالنسبة لأي كيان إقليمي تابع للبنك يستخدم مكتب خدمة SWIFT خارجي أو مزود اتصال، هل تحقق البنك من التقييم المستقل للمزود وفق SWIFT CSCF وتشفير خطوط الربط المخصصة؟",
+        actions_en: [
+          "Verify annual SWIFT KYC-SA attestation status for all outsourced SWIFT connectivity partners.",
+          "Confirm mutually authenticated VPN or leased-line encryption between HSBC back-office connectors and the service bureau.",
+          "Restrict third-party remote support engineers to supervised, time-limited PAM sessions."
+        ],
+        actions_ar: [
+          "التحقق من حالة الامتثال السنوي في بوابة SWIFT KYC-SA لجميع شركاء ربط SWIFT الخارجيين.",
+          "التأكد من التشفير والمصادقة المتبادلة بين موصلات المكتب الخلفي للبنك ومكتب الخدمة الخارجي.",
+          "تقييد مهندسي الدعم الخارجيين بجلسات PAM خاضعة للإشراف ومحددة المدة."
+        ],
+        risk: "High",
+        urgency: "Immediate (24-72 Hours)",
+        stakeholder_en: "SWIFT Governance & Correspondent Banking Ops",
+        stakeholder_ar: "حوكمة SWIFT وعمليات البنوك المراسلة",
+        justification_en: "Outsourcing SWIFT connectivity does not transfer regulatory liability; a breach at an unverified service bureau exposes HSBC's BIC codes to unauthorized payment injection.",
+        justification_ar: "لا ينقل إسناد ربط SWIFT إلى جهة خارجية المسؤولية التنظيمية؛ فأي اختراق في مكتب خدمة غير مدقق يعرض رموز BIC الخاصة بالبنك لحقن مدفوعات غير مصرح بها.",
+        clause_detail_en: "SWIFT CSCF Control 2.8 (Mandatory) requires organizations outsourcing critical SWIFT activities to ensure the provider implements equivalent security controls and undergoes independent assessment.",
+        clause_detail_ar: "يلزم ضابط SWIFT CSCF 2.8 المؤسسات التي تسند أنشطة SWIFT الحرجة لجهات خارجية بضمان تطبيق المزود لضوابط أمنية مكافئة وخضوعه لتقييم مستقل."
+      },
+      {
+        id: "AUD-30",
+        owner: "Seif Osama",
+        domain_en: "Vendor & Supply Chain Risk",
+        domain_ar: "مخاطر الموردين وسلسلة التوريد",
+        tldr_en: "Multi-cloud data residency compliance, tenant isolation, and tested exit plan",
+        tldr_ar: "الامتثال لمواقع تخزين البيانات السحابية وعزل المستأجرين وخطة خروج مختبرة",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.5.23", name: "Information Security for Use of Cloud Services", url: "https://www.iso.org/standard/27001" },
+          { code: "NIST CSF 2.0 GV.SC-09", name: "Supply chain security practices are integrated into cybersecurity and enterprise risk management", url: "https://www.nist.gov/cyberframework" }
+        ],
+        question_en: "Do HSBC's cloud service agreements and technical guardrails enforce regional data residency laws (GDPR, UK PRA, Egypt/UAE Central Bank localization rules) and include a tested exit/portability plan?",
+        question_ar: "هل تفرض اتفاقيات الخدمات السحابية والضوابط التقنية في البنك قوانين توطين البيانات الإقليمية (مثل GDPR وقواعد البنوك المركزية في المملكة المتحدة ومصر والإمارات) وتتضمن خطة خروج مختبرة؟",
+        actions_en: [
+          "Audit cloud organization Service Control Policies (SCPs) to confirm geo-fencing blocks unauthorized cross-border region replication.",
+          "Review Customer-Managed Keys (CMK / BYOK) ownership in AWS KMS / Azure Key Vault.",
+          "Document and test data-export portability runbooks for critical SaaS/PaaS banking workloads."
+        ],
+        actions_ar: [
+          "تدقيق سياسات التحكم في الخدمة السحابية (SCPs) للتأكد من منع النسخ المتماثل غير المصرح به للبيانات عبر الحدود الجغرافية.",
+          "مراجعة ملكية مفاتيح التشفير المدارة بواسطة العميل (CMK / BYOK) في مخازن المفاتيح السحابية.",
+          "توثيق واختبار إجراءات تصدير ونقل البيانات للأحمال المصرفية الحرجة على السحابة."
+        ],
+        risk: "Medium",
+        urgency: "Medium (1-3 Months)",
+        stakeholder_en: "Cloud Architecture & Regulatory Compliance",
+        stakeholder_ar: "هندسة السحابة والامتثال التنظيمي",
+        justification_en: "Banking regulators mandate strict control over data residency and vendor lock-in exit capabilities to ensure operational continuity.",
+        justification_ar: "تفرض الجهات الرقابية المصرفية سيطرة صارمة على مكان تخزين البيانات والقدرة على الخروج الآمن من مزودي الخدمات السحابية دون تعطل العمليات.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.5.23 requires establishing processes for acquisition, use, management, and exit from cloud services in accordance with organizational security requirements.",
+        clause_detail_ar: "يتطلب ISO/IEC 27001:2022 A.5.23 وضع عمليات لاقتناء واستخدام وإدارة والخروج من الخدمات السحابية وفق متطلبات أمن المعلومات للمؤسسة."
+      },
+      {
+        id: "AUD-31",
+        owner: "Seif Osama",
+        domain_en: "Vendor & Supply Chain Risk",
+        domain_ar: "مخاطر الموردين وسلسلة التوريد",
+        tldr_en: "Mandatory 24-hour breach notification and right-to-audit clauses in vendor contracts",
+        tldr_ar: "بنود إلزامية للإخطار بالاختراق خلال 24 ساعة وحق التدقيق في عقود الموردين",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.5.20", name: "Addressing Information Security Within Supplier Agreements", url: "https://www.iso.org/standard/27001" },
+          { code: "PCI DSS v4.0 Req 12.8", name: "Risk to Information Assets Associated with Third-Party Service Providers Managed", url: "https://www.pcisecuritystandards.org/" }
+        ],
+        question_en: "Do all HSBC Master Services Agreements (MSAs) and Data Processing Addenda (DPAs) bind suppliers to notify HSBC's SOC within 24 hours of a suspected incident and grant right-to-audit rights?",
+        question_ar: "هل تلزم جميع الاتفاقيات الرئيسية وعقود معالجة البيانات في البنك الموردين قانونياً بإخطار مركز العمليات الأمنية خلال 24 ساعة من الاشتباه في أي حادث أمني وتمنح البنك حق التدقيق؟",
+        actions_en: [
+          "Sample 15 active vendor contracts in the procurement repository to verify 24-hour breach notification SLAs and subcontractor flow-down terms.",
+          "Confirm PCI DSS responsibility matrices are signed for every payment service provider.",
+          "Insert standardized Cybersecurity Addendum clauses during upcoming vendor contract renewals."
+        ],
+        actions_ar: [
+          "فحص عينة من 15 عقد مورد نشط للتأكد من وجود شرط الإخطار بالاختراق خلال 24 ساعة وإلزام الموردين من الباطن بنفس الضوابط.",
+          "التأكد من توقيع مصفوفات مسؤوليات PCI DSS لكل مزود خدمة دفع.",
+          "إدراج ملحق الأمن السيبراني الموحد عند تجديد عقود الموردين القادمة."
+        ],
+        risk: "Medium",
+        urgency: "Medium (1-3 Months)",
+        stakeholder_en: "Legal, Procurement & TPRM",
+        stakeholder_ar: "الشؤون القانونية والمشتريات وإدارة مخاطر الأطراف الثالثة",
+        justification_en: "If a vendor delays breach disclosure for weeks, HSBC loses the containment window needed to rotate shared API keys and meet central bank reporting deadlines.",
+        justification_ar: "إذا تأخر المورد في الإفصاح عن اختراقه لأسابيع، يفقد البنك نافذة الاحتواء اللازمة لتدوير بيانات الاعتماد المشتركة والالتزام بمواعيد إبلاغ البنك المركزي.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.5.20 mandates agreeing upon and documenting relevant information security requirements with each supplier, including incident notification and audit rights.",
+        clause_detail_ar: "يلزم ISO/IEC 27001:2022 A.5.20 بالاتفاق على متطلبات أمن المعلومات وتوثيقها مع كل مورد، بما في ذلك الإبلاغ عن الحوادث وحقوق التدقيق."
+      },
+      {
+        id: "AUD-32",
+        owner: "Seif Osama",
+        domain_en: "Vendor & Supply Chain Risk",
+        domain_ar: "مخاطر الموردين وسلسلة التوريد",
+        tldr_en: "Software Bill of Materials (SBOM) & signature verification for third-party SDKs",
+        tldr_ar: "قائمة مكونات البرمجيات (SBOM) والتحقق من التوقيع المشفر لحزم التطوير الخارجية (SDKs)",
+        standards: [
+          { code: "ISO/IEC 27001:2022 A.5.21 & A.8.30", name: "ICT Supply Chain Security & Outsourced Development", url: "https://www.iso.org/standard/27001" },
+          { code: "NIST CSF 2.0 GV.SC-10", name: "Cybersecurity supply chain risk management plans include provisions for activities after contract conclusion", url: "https://www.nist.gov/cyberframework" }
+        ],
+        question_en: "Does HSBC require CycloneDX/SPDX Software Bills of Materials (SBOMs) for third-party banking software and verify cryptographic signatures on mobile/web SDK dependencies before CI/CD build promotion?",
+        question_ar: "هل يطلب البنك قوائم مكونات البرمجيات (SBOM) بصيغة CycloneDX/SPDX للبرمجيات المصرفية الخارجية ويتحقق من التوقيعات المشفرة لجميع حزم SDK قبل اعتماد البناء في CI/CD؟",
+        actions_en: [
+          "Inspect Software Composition Analysis (SCA) pipelines for blocking rules on compromised open-source packages.",
+          "Verify digital signature checks on third-party mobile banking SDKs (biometrics, analytics, fraud detection).",
+          "Mandate SBOM delivery in procurement RFPs for all new commercial banking software."
+        ],
+        actions_ar: [
+          "فحص مسارات تحليل مكونات البرمجيات (SCA) للتأكد من حظر الحزم مفتوحة المصدر المخترقة أو ذات الثغرات الحرجة.",
+          "التحقق من فحص التوقيع الرقمي لحزم SDK الخارجية المستخدمة في تطبيقات الهاتف المصرفي.",
+          "إلزام الموردين بتقديم قائمة SBOM ضمن كراسات الشروط لأي برمجيات مصرفية جديدة."
+        ],
+        risk: "Low",
+        urgency: "Low (3-6 Months)",
+        stakeholder_en: "Application Security & DevSecOps",
+        stakeholder_ar: "أمن التطبيقات وفريق DevSecOps",
+        justification_en: "Supply-chain dependency poisoning (such as malicious npm/Maven packages) can inject backdoors directly into signed banking builds if SBOMs and signatures are unchecked.",
+        justification_ar: "يمكن لتسميم حزم البرمجيات في سلسلة التوريد حقن أبواب خلفية مباشرة داخل إصدارات التطبيقات المصرفية الموقعة إذا لم يتم فحص التوقيعات وقوائم SBOM.",
+        clause_detail_en: "ISO/IEC 27001:2022 A.5.21 requires managing security risks across the ICT product and service supply chain, including software component transparency and provenance.",
+        clause_detail_ar: "يتطلب ISO/IEC 27001:2022 A.5.21 إدارة المخاطر الأمنية عبر سلسلة توريد منتجات وخدمات تقنية المعلومات، بما في ذلك شفافية مكونات البرمجيات ومصدرها."
+      }
+    ];
+
+    let lang = "en";
+    let stateMap = JSON.parse(localStorage.getItem("hsbc_audit_binf711_state") || "{}");
+
+    const TEXT = {
+      en: {
+        courseBadge: "BINF 711 - Cybersecurity Audit Checklist Project",
+        btnReport: "Prioritized Action Plan",
+        pageTitle: "HSBC Cybersecurity Audit Checklist",
+        pageDesc: "32 audit controls across 6 functional domains mapped to ISO/IEC 27001:2022, NIST CSF 2.0, PCI DSS v4.0, SWIFT CSCF, and CBE EG-FinCSF.",
+        teamHeader: "Audit Team (Winter 2026)",
+        d12: "Domains 1–2 (11 items)",
+        d34: "Domains 3–4 (11 items)",
+        d56: "Domains 5–6 (10 items)",
+        instLabel: "Instructor: Amr Saber | TA: Ahmed Nagy",
+        statTotal: "Total Items",
+        statCompleted: "Completed",
+        statGaps: "Unresolved Gaps",
+        statPending: "Pending Review",
+        statHighOpen: "Open High-Risk Items",
+        optAllOwners: "All Team Members (32)",
+        optAllRisks: "All Risk Levels",
+        optAllUrgency: "All Urgency Levels",
+        hideLabel: "Hide Completed Items",
+        btnReset: "Reset Progress",
+        btnViewPlan: "View Prioritized Unresolved List",
+        stdRowLabel: "Standards & Controls (Click for details):",
+        qLabel: "Audit Question",
+        actHeading: "Associated Action Items",
+        justHeading: "Justification & Responsible Team",
+        stPending: "Pending",
+        stCompleted: "Completed",
+        stGap: "Unresolved Gap",
+        notePlaceholder: "Add client response or audit notes...",
+        reportHeading: "Prioritized Unresolved Security Action Plan",
+        btnCsv: "Export CSV",
+        btnPrint: "Print / PDF",
+        allDomains: "All Functional Domains (6)"
+      },
+      ar: {
+        courseBadge: "BINF 711 - مشروع قائمة تدقيق الأمن السيبراني",
+        btnReport: "خطة العمل ذات الأولوية",
+        pageTitle: "قائمة تدقيق الأمن السيبراني لبنك HSBC",
+        pageDesc: "32 ضابط تدقيق عبر 6 مجالات وظيفية متوافقة مع ISO/IEC 27001:2022 وNIST CSF 2.0 وPCI DSS v4.0 وSWIFT CSCF وإطار البنك المركزي المصري.",
+        teamHeader: "فريق التدقيق (شتاء 2026)",
+        d12: "المجالات 1–2 (11 عنصر)",
+        d34: "المجالات 3–4 (11 عنصر)",
+        d56: "المجالات 5–6 (10 عناصر)",
+        instLabel: "المحاضر: عمرو صابر | المعيد: أحمد ناجي",
+        statTotal: "إجمالي العناصر",
+        statCompleted: "مكتمل",
+        statGaps: "فجوات غير محلولة",
+        statPending: "قيد المراجعة",
+        statHighOpen: "عناصر مفتوحة عالية المخاطر",
+        optAllOwners: "جميع أعضاء الفريق (32)",
+        optAllRisks: "جميع مستويات المخاطر",
+        optAllUrgency: "جميع مستويات الأولوية",
+        hideLabel: "إخفاء العناصر المكتملة",
+        btnReset: "إعادة الضبط",
+        btnViewPlan: "عرض قائمة الإجراءات غير المحلولة",
+        stdRowLabel: "المعايير والضوابط (انقر للتفاصيل):",
+        qLabel: "سؤال التدقيق",
+        actHeading: "خطوات التحقق والإجراءات المرتبطة",
+        justHeading: "المبرر الأمني والجهة المسؤولة",
+        stPending: "قيد المراجعة",
+        stCompleted: "مكتمل",
+        stGap: "فجوة غير محلولة",
+        notePlaceholder: "أضف إجابة العميل أو ملاحظات التدقيق...",
+        reportHeading: "خطة العمل الأمنية ذات الأولوية للعناصر غير المحلولة",
+        btnCsv: "تصدير CSV",
+        btnPrint: "طباعة / PDF",
+        allDomains: "جميع المجالات الوظيفية (6)"
+      }
+    };
+
+    const RISK_AR = {
+      "High": "مرتفعة",
+      "Medium": "متوسطة",
+      "Low": "منخفضة"
+    };
+
+    const URGENCY_AR = {
+      "Immediate (24-72 Hours)": "فوري (24–72 ساعة)",
+      "High (1-2 Weeks)": "عاجل (1–2 أسبوع)",
+      "Medium (1-3 Months)": "متوسط (1–3 أشهر)",
+      "Low (3-6 Months)": "منخفض (3–6 أشهر)"
+    };
+
+    const URGENCY_RANK = {
+      "Immediate (24-72 Hours)": 1,
+      "High (1-2 Weeks)": 2,
+      "Medium (1-3 Months)": 3,
+      "Low (3-6 Months)": 4
+    };
+
+    const RISK_RANK = {
+      "High": 1,
+      "Medium": 2,
+      "Low": 3
+    };
+
+    function formatRisk(val) {
+      return lang === "en" ? val : (RISK_AR[val] || val);
+    }
+
+    function formatUrgency(val) {
+      return lang === "en" ? val : (URGENCY_AR[val] || val);
+    }
+
+    function persist() {
+      localStorage.setItem("hsbc_audit_binf711_state", JSON.stringify(stateMap));
+    }
+
+    function getRecord(id) {
+      if (!stateMap[id]) {
+        stateMap[id] = { status: "pending", notes: "" };
+      }
+      return stateMap[id];
+    }
+
+    function updateStatus(id, newStatus) {
+      getRecord(id).status = newStatus;
+      persist();
+      renderList();
+    }
+
+    function updateNotes(id, text) {
+      getRecord(id).notes = text;
+      persist();
+    }
+
+    function toggleLanguage() {
+      lang = lang === "en" ? "ar" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = lang === "en" ? "العربية (AR)" : "English (EN)";
+      document.getElementById("searchBox").placeholder = lang === "en"
+        ? "Search by ID, standard (ISO, SWIFT, PCI), or keyword..."
+        : "ابحث برقم العنصر أو المعيار (ISO, SWIFT, PCI) أو كلمة مفتاحية...";
+      fillDomains();
+      applyLabels();
+      renderList();
+    }
+
+    function applyLabels() {
+      const t = TEXT[lang];
+      document.querySelectorAll("[data-i18n]").forEach(node => {
+        const key = node.getAttribute("data-i18n");
+        if (t[key]) node.textContent = t[key];
+      });
+    }
+
+    function fillDomains() {
+      const sel = document.getElementById("domainSelect");
+      const current = sel.value || "ALL";
+      const seen = new Set();
+      const domains = [];
+      AUDIT_ITEMS.forEach(item => {
+        if (!seen.has(item.domain_en)) {
+          seen.add(item.domain_en);
+          domains.push({ en: item.domain_en, ar: item.domain_ar });
+        }
+      });
+      sel.innerHTML = `<option value="ALL">${TEXT[lang].allDomains}</option>` +
+        domains.map(d => `<option value="${d.en}">${lang === "en" ? d.en : d.ar}</option>`).join("");
+      sel.value = current;
+    }
+
+    function refreshStats() {
+      let done = 0, gaps = 0, pending = 0, highOpen = 0;
+      AUDIT_ITEMS.forEach(item => {
+        const st = getRecord(item.id).status;
+        if (st === "completed") {
+          done++;
+        } else if (st === "gap") {
+          gaps++;
+          if (item.risk === "High") highOpen++;
+        } else {
+          pending++;
+          if (item.risk === "High") highOpen++;
+        }
+      });
+      document.getElementById("statTotal").textContent = AUDIT_ITEMS.length;
+      document.getElementById("statCompleted").textContent = done;
+      document.getElementById("statGaps").textContent = gaps;
+      document.getElementById("statPending").textContent = pending;
+      document.getElementById("statHighOpen").textContent = highOpen;
+      document.getElementById("completedCounterText").textContent = lang === "en"
+        ? `(${done} completed)`
+        : `(${done} مكتمل)`;
+    }
+
+    function cleanHtml(str) {
+      return (str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderList() {
+      refreshStats();
+      const t = TEXT[lang];
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const dom = document.getElementById("domainSelect").value;
+      const own = document.getElementById("ownerSelect").value;
+      const rsk = document.getElementById("riskSelect").value;
+      const urg = document.getElementById("urgencySelect").value;
+      const hideDone = document.getElementById("hideCompletedCheck").checked;
+
+      const visible = AUDIT_ITEMS.filter(item => {
+        const st = getRecord(item.id).status;
+        if (hideDone && st === "completed") return false;
+        if (dom !== "ALL" && item.domain_en !== dom) return false;
+        if (own !== "ALL" && item.owner !== own) return false;
+        if (rsk !== "ALL" && item.risk !== rsk) return false;
+        if (urg !== "ALL" && item.urgency !== urg) return false;
+        if (q) {
+          const blob = [
+            item.id, item.owner, item.domain_en, item.domain_ar,
+            item.tldr_en, item.tldr_ar, item.question_en, item.question_ar,
+            item.standards.map(s => s.code + " " + s.name).join(" ")
+          ].join(" ").toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById("listContainer");
+      if (visible.length === 0) {
+        container.innerHTML = `<div class="empty-msg">${lang === "en" ? "No items match the selected filters (or all items are completed and hidden)." : "لا توجد عناصر تطابق عوامل التصفية الحالية."}</div>`;
+        return;
+      }
+
+      const sections = [];
+      const byDomain = {};
+      visible.forEach(item => {
+        if (!byDomain[item.domain_en]) {
+          byDomain[item.domain_en] = { en: item.domain_en, ar: item.domain_ar, list: [] };
+          sections.push(byDomain[item.domain_en]);
+        }
+        byDomain[item.domain_en].list.push(item);
+      });
+
+      container.innerHTML = sections.map(sec => {
+        const heading = lang === "en" ? sec.en : sec.ar;
+        const lead = sec.list[0].owner;
+        const itemsHtml = sec.list.map(item => {
+          const rec = getRecord(item.id);
+          const cardState = rec.status === "completed" ? "is-completed" : (rec.status === "gap" ? "is-gap" : "");
+          const title = lang === "en" ? item.tldr_en : item.tldr_ar;
+          const question = lang === "en" ? item.question_en : item.question_ar;
+          const actions = lang === "en" ? item.actions_en : item.actions_ar;
+          const just = lang === "en" ? item.justification_en : item.justification_ar;
+          const team = lang === "en" ? item.stakeholder_en : item.stakeholder_ar;
+
+          const stdButtons = item.standards.map(s => `
+            <button type="button" class="std-btn" onclick="openStdModal('${item.id}')">
+              ${s.code}
+              <span class="tooltip-text"><strong>${s.code}</strong>: ${s.name}<br><em>${lang === "en" ? "Click to view clause & link" : "انقر لعرض البند والرابط"}</em></span>
+            </button>
+          `).join("");
+
+          return `
+            <div class="audit-card ${cardState}">
+              <div class="card-header">
+                <div>
+                  <span class="id-tag">${item.id}</span>
+                  <span class="auditor-tag">${item.owner}</span>
+                  <div class="card-title">${title}</div>
+                </div>
+                <div class="tag-list">
+                  <span class="pill risk-${item.risk}">${lang === "en" ? "Risk: " + formatRisk(item.risk) : "المخاطرة: " + formatRisk(item.risk)}</span>
+                  <span class="pill urgency-pill">${lang === "en" ? "Urgency: " + formatUrgency(item.urgency) : "الأولوية: " + formatUrgency(item.urgency)}</span>
+                </div>
+              </div>
+
+              <div class="std-row">
+                <span class="std-row-label">${t.stdRowLabel}</span>
+                ${stdButtons}
+              </div>
+
+              <div class="question-box">
+                <strong>${t.qLabel}</strong>
+                ${question}
+              </div>
+
+              <div class="two-col">
+                <div class="sub-box">
+                  <h4>${t.actHeading}</h4>
+                  <ul>${actions.map(a => `<li>${a}</li>`).join("")}</ul>
+                </div>
+                <div class="sub-box">
+                  <h4>${t.justHeading}</h4>
+                  <p>${just}</p>
+                  <span class="team-chip">${team}</span>
+                </div>
+              </div>
+
+              <div class="card-bottom">
+                <div class="status-btns">
+                  <button type="button" class="st-btn ${rec.status === "pending" ? "sel-pending" : ""}" onclick="updateStatus('${item.id}', 'pending')">${t.stPending}</button>
+                  <button type="button" class="st-btn ${rec.status === "completed" ? "sel-completed" : ""}" onclick="updateStatus('${item.id}', 'completed')">${t.stCompleted}</button>
+                  <button type="button" class="st-btn ${rec.status === "gap" ? "sel-gap" : ""}" onclick="updateStatus('${item.id}', 'gap')">${t.stGap}</button>
+                </div>
+                <input type="text" class="note-box" placeholder="${t.notePlaceholder}" value="${cleanHtml(rec.notes)}" onchange="updateNotes('${item.id}', this.value)" />
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <section class="domain-block">
+            <div class="domain-bar">
+              <h2>${heading}</h2>
+              <span>${lang === "en" ? "Assigned to: " : "المسؤول: "}${lead} (${sec.list.length})</span>
+            </div>
+            ${itemsHtml}
+          </section>
+        `;
+      }).join("");
+    }
+
+    function openStdModal(id) {
+      const item = AUDIT_ITEMS.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("stdModalHeading").textContent = `${item.id} - ${lang === "en" ? "Standard Clause Details" : "تفاصيل المعيار والبند"}`;
+      const detail = lang === "en" ? item.clause_detail_en : item.clause_detail_ar;
+      const cards = item.standards.map(s => `
+        <div class="clause-card">
+          <div><strong>${s.code}</strong> — ${s.name}</div>
+          <a class="ext-link" href="${s.url}" target="_blank" rel="noopener noreferrer">
+            ${lang === "en" ? "Open Official Reference" : "فتح المرجع الرسمي"}
+          </a>
+        </div>
+      `).join("");
+
+      document.getElementById("stdModalContent").innerHTML = `
+        <div class="clause-card" style="background:#fef2f2; border-color:#fecaca;">
+          <strong>${lang === "en" ? "Requirement Summary:" : "ملخص المتطلب:"}</strong>
+          <p style="margin:6px 0 0;">${detail}</p>
+        </div>
+        ${cards}
+      `;
+      document.getElementById("stdModal").classList.add("show");
+    }
+
+    function getUnresolvedSorted() {
+      const flaggedGaps = AUDIT_ITEMS.filter(i => getRecord(i.id).status === "gap");
+      const pool = flaggedGaps.length > 0
+        ? flaggedGaps
+        : AUDIT_ITEMS.filter(i => getRecord(i.id).status !== "completed");
+
+      return pool.slice().sort((a, b) => {
+        const u = (URGENCY_RANK[a.urgency] || 9) - (URGENCY_RANK[b.urgency] || 9);
+        if (u !== 0) return u;
+        return (RISK_RANK[a.risk] || 9) - (RISK_RANK[b.risk] || 9);
+      });
+    }
+
+    function openReportModal() {
+      const list = getUnresolvedSorted();
+      const gapCount = AUDIT_ITEMS.filter(i => getRecord(i.id).status === "gap").length;
+      const target = document.getElementById("reportModalContent");
+
+      if (list.length === 0) {
+        target.innerHTML = `<div class="empty-msg">${lang === "en" ? "All 32 items are marked Completed. No unresolved action items remain." : "تم إكمال جميع العناصر الـ 32."}</div>`;
+      } else {
+        const summary = gapCount > 0
+          ? (lang === "en"
+              ? `Listing <strong>${list.length} unresolved security gaps</strong> ordered from highest to lowest urgency.`
+              : `عرض <strong>${list.length} فجوة أمنية غير محلولة</strong> مرتبة من الأعلى إلى الأدنى أولوية.`)
+          : (lang === "en"
+              ? `No items are marked as 'Unresolved Gap' yet — displaying all <strong>${list.length} open items</strong> ordered by urgency and risk.`
+              : `لم يتم تحديد فجوات بعد — يتم عرض جميع <strong>العناصر المفتوحة (${list.length})</strong> مرتبة حسب الأولوية والمخاطرة.`);
+
+        const metaLine = lang === "en"
+          ? "Prepared by: Youssef Mohamed Mahmoud, Shady Hany &amp; Seif Osama | BINF 711 (Instructor: Amr Saber | TA: Ahmed Nagy)"
+          : "إعداد: يوسف محمد محمود، شادي هاني، سيف أسامة | BINF 711 (المحاضر: عمرو صابر | المعيد: أحمد ناجي)";
+
+        const rows = list.map((item, index) => {
+          const rec = getRecord(item.id);
+          const title = lang === "en" ? item.tldr_en : item.tldr_ar;
+          const actions = lang === "en" ? item.actions_en : item.actions_ar;
+          const team = lang === "en" ? item.stakeholder_en : item.stakeholder_ar;
+          const codes = item.standards.map(s => s.code).join(", ");
+          return `
+            <tr>
+              <td><strong>#${index + 1}</strong><br><span class="id-tag">${item.id}</span></td>
+              <td><span class="pill risk-${item.risk}">${formatRisk(item.risk)}</span><br><small><strong>${formatUrgency(item.urgency)}</strong></small></td>
+              <td><strong>${title}</strong><br><small style="color:#4b5563;">${codes}</small></td>
+              <td><ul style="margin:0; padding-inline-start:16px;">${actions.map(a => `<li>${a}</li>`).join("")}</ul></td>
+              <td><strong>${team}</strong>${rec.notes ? `<br><em style="color:#b91c1c;">${lang === "en" ? "Note:" : "ملاحظة:"} ${cleanHtml(rec.notes)}</em>` : ""}</td>
+            </tr>
+          `;
+        }).join("");
+
+        target.innerHTML = `
+          <p style="margin-top:0;">${summary}</p>
+          <p style="font-size:0.84rem; color:#4b5563;">${metaLine}</p>
+          <table class="plan-table">
+            <thead>
+              <tr>
+                <th>${lang === "en" ? "Rank / ID" : "الترتيب / الرمز"}</th>
+                <th>${lang === "en" ? "Risk & Urgency" : "المخاطرة والأولوية"}</th>
+                <th>${lang === "en" ? "Control & Standards" : "الضابط والمعايير"}</th>
+                <th>${lang === "en" ? "Action Items" : "الإجراءات المطلوبة"}</th>
+                <th>${lang === "en" ? "Owner & Notes" : "الجهة المسؤولة والملاحظات"}</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+      document.getElementById("reportModal").classList.add("show");
+    }
+
+    function downloadCSV() {
+      const list = getUnresolvedSorted();
+      const header = ["Priority", "ID", "Domain", "Auditor", "Risk", "Urgency", "Standards", "Summary", "Action_Items", "Stakeholder", "Notes"];
+      const lines = [header.join(",")];
+      list.forEach((item, idx) => {
+        const rec = getRecord(item.id);
+        lines.push([
+          idx + 1,
+          item.id,
+          `"${item.domain_en}"`,
+          `"${item.owner}"`,
+          item.risk,
+          `"${item.urgency}"`,
+          `"${item.standards.map(s => s.code).join("; ")}"`,
+          `"${item.tldr_en.replace(/"/g, '""')}"`,
+          `"${item.actions_en.join(" | ").replace(/"/g, '""')}"`,
+          `"${item.stakeholder_en}"`,
+          `"${(rec.notes || "").replace(/"/g, '""')}"`
+        ].join(","));
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "HSBC_Prioritized_Action_Plan.csv";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    function hideModal(id) {
+      document.getElementById(id).classList.remove("show");
+    }
+
+    function backdropClose(event, id) {
+      if (event.target.id === id) hideModal(id);
+    }
+
+    function resetAll() {
+      stateMap = {};
+      persist();
+      document.getElementById("hideCompletedCheck").checked = false;
+      renderList();
+    }
+
+    fillDomains();
+    applyLabels();
+    renderList();
+  </script>
+</body>
+</html>
